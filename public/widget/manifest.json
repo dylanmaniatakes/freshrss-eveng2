@@ -1,16 +1,49 @@
 {
   "layout": "layout.json",
   "icon": "icon.png",
-  "config": {},
+  "config": {
+    "url": {
+      "type": "string",
+      "source": {
+        "localStorage": "farol.freshrss.url"
+      },
+      "required": true
+    },
+    "user": {
+      "type": "string",
+      "source": {
+        "localStorage": "farol.freshrss.user"
+      },
+      "required": false
+    },
+    "auth": {
+      "type": "string",
+      "source": {
+        "localStorage": "farol.freshrss.auth"
+      },
+      "required": true
+    }
+  },
   "interval": {
     "seconds": 900
   },
   "data": {
     "interval": 900,
-    "endpoint": "https://farol.tngg.cc/data/widget.json",
+    "endpoint": "https://farol.tngg.cc/widget",
     "request": {
       "method": "GET",
-      "url": "https://farol.tngg.cc/data/widget.json"
+      "url": "https://farol.tngg.cc/widget",
+      "query": {
+        "url": {
+          "from": "config.url"
+        },
+        "user": {
+          "from": "config.user"
+        },
+        "auth": {
+          "from": "config.auth"
+        }
+      }
     },
     "responseMap": {
       "head": "$.head",
@@ -25,7 +58,11 @@
     }
   },
   "defaultData": {
-    "config": {},
+    "config": {
+      "url": "https://rss.example.com",
+      "user": "username",
+      "auth": "username/token"
+    },
     "response": {
       "generatedAt": "2026-12-08T14:00:00.000Z",
       "head": "FAROL CUSTOM · 11:00",

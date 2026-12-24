@@ -253,6 +253,9 @@ export default function App() {
       const next = { ...previous, ...patch }
       settingsRef.current = next
       void saveSettings(next)
+      void kvSet('farol.freshrss.url', next.freshRssUrl)
+      void kvSet('farol.freshrss.user', next.freshRssUser)
+      void kvSet('farol.freshrss.auth', next.freshRssAuth)
       return next
     })
   }, [])
@@ -518,6 +521,9 @@ export default function App() {
       if (!alive) return
       setSettings(loadedSettings)
       settingsRef.current = loadedSettings
+      void kvSet('farol.freshrss.url', loadedSettings.freshRssUrl)
+      void kvSet('farol.freshrss.user', loadedSettings.freshRssUser)
+      void kvSet('farol.freshrss.auth', loadedSettings.freshRssAuth)
       setCustomFeeds(feeds)
       setSaved(bookmarks)
       savedRef.current = bookmarks
