@@ -5,6 +5,7 @@ import { resolveLanguage, t } from '../lib/i18n'
 import type { GlassesStatus } from '../lib/glasses'
 import { MiniGlasses } from './MiniGlasses'
 import { CustomFeedsCard } from './CustomFeedsCard'
+import { FreshRssCard } from './FreshRssCard'
 import {
   BookmarkIcon,
   CheckIcon,
@@ -261,6 +262,14 @@ export function SettingsView({
           </span>
         </div>
       </div>
+
+      <FreshRssCard
+        url={settings.freshRssUrl}
+        user={settings.freshRssUser}
+        auth={settings.freshRssAuth}
+        onChange={(patch) => onChange(patch)}
+        onToast={onToast}
+      />
 
       <CustomFeedsCard
         feeds={customFeeds}

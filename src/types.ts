@@ -92,6 +92,9 @@ export interface Settings {
   enabledSources: string[] | null
   showTips: boolean
   mixSources: boolean
+  freshRssUrl: string
+  freshRssUser: string
+  freshRssAuth: string
   dataBase?: string
 }
 

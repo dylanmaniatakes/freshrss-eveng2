@@ -8,6 +8,7 @@ import type {
   LoadOrigin,
   SavedIndexEntry,
   Settings,
+  SourceInfo,
   TabId,
 } from './types'
 import { FALLBACK_SOURCES, CATEGORY_META } from './data/meta'
@@ -26,6 +27,7 @@ import {
 import { fetchArticle, fetchLatestWithFallback } from './lib/api'
 import { GlassesUI, type GlassesSnapshot, type GlassesStatus } from './lib/glasses'
 import { fetchCustomPayload, loadCustomFeeds, saveCustomFeeds, type CustomPayload } from './lib/customFeeds'
+import { fetchFreshRss } from './lib/freshRss'
 import { generatedLabel } from './lib/time'
 import { resolveLanguage, setActiveLanguage, t } from './lib/i18n'
 import { Header } from './components/Header'
@@ -140,6 +142,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
   const [customFeeds, setCustomFeeds] = useState<CustomFeed[]>([])
   const [customData, setCustomData] = useState<CustomPayload>({ sources: [], articles: [] })
+  const [freshData, setFreshData] = useState<{ sources: SourceInfo[]; articles: ArticleMeta[] } | null>(null)
   const [saved, setSaved] = useState<SavedIndexEntry[]>([])
   const [tab, setTab] = useState<TabId>('agora')
   const [category, setCategory] = useState<CategoryId | 'tudo'>('tudo')
@@ -176,10 +179,13 @@ export default function App() {
   }, [])
   const dismissToast = useCallback(() => setToast(null), [])
 
+  const freshConfigured = Boolean(settings.freshRssUrl.trim() && settings.freshRssAuth.trim())
+
   const sources = useMemo(() => {
+    if (freshConfigured && freshData?.sources.length) return freshData.sources
     const base = latest?.sources?.length ? latest.sources : (customData.sources.length ? [] : FALLBACK_SOURCES)
     return [...base, ...customData.sources]
-  }, [latest, customData])
+  }, [freshConfigured, freshData, latest, customData])
 
   const sourceMap = useMemo(() => new Map(sources.map((source) => [source.id, source])), [sources])
 
@@ -189,9 +195,20 @@ export default function App() {
   }, [settings.enabledSources, sources])
 
   const allArticles = useMemo(() => {
+    if (freshConfigured && freshData?.articles.length) return freshData.articles
     const merged = [...customData.articles, ...(latest?.articles ?? [])]
     return merged.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-  }, [latest, customData])
+  }, [freshConfigured, freshData, latest, customData])
+
+  const displayLatest = useMemo(() => {
+    if (freshConfigured && freshData) {
+      return {
+        generatedAt: new Date().toISOString(), version: 3, locale: 'en', total: freshData.articles.length,
+        sources: freshData.sources, categories: [], health: [], articles: freshData.articles,
+      } satisfies LatestPayload
+    }
+    return latest ? { ...latest, sources, articles: allArticles, total: allArticles.length } : null
+  }, [freshConfigured, freshData, latest, sources, allArticles])
 
   const baseArticles = useMemo(() => {
     return allArticles.filter(
@@ -254,6 +271,18 @@ export default function App() {
     void fetchCustomPayload(customFeeds).then((data) => { if (alive) setCustomData(data) })
     return () => { alive = false }
   }, [customFeeds])
+
+  useEffect(() => {
+    let alive = true
+    if (!freshConfigured) {
+      setFreshData(null)
+      return
+    }
+    void fetchFreshRss({ url: settings.freshRssUrl, user: settings.freshRssUser, auth: settings.freshRssAuth })
+      .then((data) => { if (alive) setFreshData(data) })
+      .catch(() => { if (alive) setFreshData(null) })
+    return () => { alive = false }
+  }, [freshConfigured, settings.freshRssUrl, settings.freshRssUser, settings.freshRssAuth])
 
   const refresh = useCallback(
     async (manual = false) => {
@@ -709,7 +738,7 @@ export default function App() {
       <a className="skip-link" href="#conteudo">{t('Pular para o conteúdo')}</a>
 
       <Header
-        updatedAt={latest?.generatedAt ?? ''}
+        updatedAt={displayLatest?.generatedAt ?? ''}
         online={online}
         totalSources={sources.length}
         savedCount={saved.length}
@@ -817,7 +846,7 @@ export default function App() {
                     onToggleSave={(article) => void toggleSave(article)}
                     onRefresh={() => void refresh(true)}
                     refreshing={refreshing}
-                    updatedAt={generatedLabel(latest?.generatedAt ?? '')}
+                    updatedAt={generatedLabel(displayLatest?.generatedAt ?? '')}
                     onOpenSources={() => setSheetOpen(true)}
                     totalSources={sources.length}
                     onlineSources={online}
@@ -865,7 +894,7 @@ export default function App() {
             onCustomFeeds={changeCustomFeeds}
             onChange={updateSettings}
             glasses={glassesStatus}
-            latest={latest ? { ...latest, sources, articles: allArticles, total: allArticles.length } : null}
+            latest={displayLatest}
             previewArticles={feed}
             previewTotal={feed.length}
             saved={saved}
@@ -924,7 +953,7 @@ export default function App() {
         <FeedMenu
           total={feed.length}
           savedCount={saved.length}
-          updatedAt={generatedLabel(latest?.generatedAt ?? '')}
+          updatedAt={generatedLabel(displayLatest?.generatedAt ?? '')}
           hasFilters={hasFilters}
           glassesLabel={
             glassesStatus.state === 'ready'
