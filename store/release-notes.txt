@@ -1,0 +1,35 @@
+1.2.0 — Widget no painel dos óculos e menu de toque longo
+
+• Novo Widget para o Dashboard do G2: as manchetes mais recentes, uma por veículo, com o
+  horário de Brasília. O cartão mostra duas; a versão expandida, três. Atualiza a cada 15 min.
+• Menu contextual do sistema (toque e depois toque longo): atualizar, últimas notícias,
+  salvos, filtrar por fonte e, na leitura, salvar ou remover a matéria.
+
+1.1.0 — HUD redesenhado
+
+• Abertura animada: três pontos acendem e um farol emite ondas para além deles.
+• A manchete é a protagonista: card em destaque com borda, e o veículo em peso normal,
+  mais discreto, numa linha com o selo em contorno.
+• O foco fica sempre no mesmo lugar: as notícias passam pelo card, com "A seguir" logo abaixo.
+• Indicador circular de carregamento animado ao atualizar e ao abrir matérias.
+• Leitor com anel de progresso, tempo restante e teclas em relevo como dica de gestos.
+• Menu, fontes e salvos com moldura própria; a ajuda traz os gestos atuais.
+
+1.0.4 — HUD com veículo em destaque
+
+• Nos óculos, cada notícia mostra o logo e o nome do veículo em negrito acima da manchete.
+• O horário local da notícia aparece à direita de cada item.
+• Ao fechar a leitura, o cursor volta à matéria que estava aberta.
+• Arraste a lista para percorrer todas as notícias, até as mais antigas, de três em três.
+• O menu fica acima da 1ª notícia e também no fim da lista.
+
+1.0.3 — lista mais clara e lote mais antigo
+
+• No celular, o nome do veículo aparece em negrito numa linha acima da manchete.
+• O horário de cada notícia fica à direita, no fuso do aparelho e com a UTC indicada.
+• Ao fechar a leitura, a lista volta na linha da matéria que estava aberta.
+• No fim da lista há um menu para atualizar, filtrar, salvar ou abrir os ajustes.
+• Arraste a lista para cima, no fim, para carregar o lote imediatamente mais antigo —
+  e repita para os lotes seguintes.
+• Nos óculos, a matéria aberta volta ao topo da lista e o item "▼ Notícias mais antigas"
+  carrega o próximo lote; a matéria mostra a fonte em destaque e o horário com UTC.

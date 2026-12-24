@@ -1,0 +1,22 @@
+{
+  "config": {},
+  "response": {
+    "generatedAt": "2026-12-08T14:00:00.000Z",
+    "head": "FAROL CUSTOM · 11:00",
+    "total": "560 matérias",
+    "card": {
+      "src1": "FRESHRSS · 10:52",
+      "top1": "Manchete personalizada do seu feed RSS aparece aqui no painel dos óculos",
+      "src2": "FRESHRSS · 10:47",
+      "top2": "Segunda manchete do feed personalizado"
+    },
+    "expanded": {
+      "src1": "FRESHRSS · 10:52",
+      "top1": "Manchete personalizada do seu feed RSS aparece aqui no painel dos óculos",
+      "src2": "FRESHRSS · 10:47",
+      "top2": "Segunda manchete do feed personalizado",
+      "src3": "FRESHRSS · 10:40",
+      "top3": "Terceira manchete"
+    }
+  }
+}

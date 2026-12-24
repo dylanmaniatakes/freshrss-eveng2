@@ -1,0 +1,78 @@
+{
+  "layout": "layout.json",
+  "icon": "icon.png",
+  "config": {},
+  "interval": {
+    "seconds": 900
+  },
+  "data": {
+    "interval": 900,
+    "endpoint": "https://andrebadini.github.io/farol-noticias/data/widget.json",
+    "request": {
+      "method": "GET",
+      "url": "https://andrebadini.github.io/farol-noticias/data/widget.json"
+    },
+    "responseMap": {
+      "head": "$.head",
+      "src1": "$.card.src1",
+      "ctop1": "$.card.top1",
+      "src2": "$.card.src2",
+      "ctop2": "$.card.top2",
+      "xtop1": "$.expanded.top1",
+      "xtop2": "$.expanded.top2",
+      "src3": "$.expanded.src3",
+      "xtop3": "$.expanded.top3"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "generatedAt": "2026-12-08T14:00:00.000Z",
+      "head": "ALÉM DOS PONTOS · 11:00",
+      "total": "560 matérias",
+      "card": {
+        "src1": "G1 · 10:52",
+        "top1": "Congresso aprova orçamento de 2027 após acordo de última hora entre governo e…",
+        "src2": "VALOR · 10:47",
+        "top2": "Dólar recua e bolsa sobe com dados de inflação…"
+      },
+      "expanded": {
+        "src1": "G1 · 10:52",
+        "top1": "Congresso aprova orçamento de 2027 após acordo de última hora entre governo e…",
+        "src2": "VALOR · 10:47",
+        "top2": "Dólar recua e bolsa sobe com dados de inflação abaixo do esperado",
+        "src3": "FOLHA · 10:40",
+        "top3": "STF retoma julgamento sobre regras para plataformas digitais"
+      }
+    }
+  },
+  "bindings": {
+    "head": {
+      "from": "data.head"
+    },
+    "src1": {
+      "from": "data.src1"
+    },
+    "ctop1": {
+      "from": "data.ctop1"
+    },
+    "src2": {
+      "from": "data.src2"
+    },
+    "ctop2": {
+      "from": "data.ctop2"
+    },
+    "xtop1": {
+      "from": "data.xtop1"
+    },
+    "xtop2": {
+      "from": "data.xtop2"
+    },
+    "src3": {
+      "from": "data.src3"
+    },
+    "xtop3": {
+      "from": "data.xtop3"
+    }
+  }
+}

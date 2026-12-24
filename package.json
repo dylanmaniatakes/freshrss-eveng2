@@ -1,0 +1,41 @@
+{
+  "name": "farol-noticias",
+  "private": true,
+  "version": "1.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "simulate": "evenhub-simulator -g http://localhost:5173",
+    "news": "node aggregator/index.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "check:bundle": "node scripts/pack.mjs --check",
+    "test": "node --test scripts/urls.test.mjs scripts/gestures.test.mjs scripts/home-window.test.mjs scripts/hud-math.test.mjs scripts/widget.test.mjs scripts/context-menu.test.mjs scripts/custom-feeds.test.mjs",
+    "pack": "npm run build && node scripts/pack.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@evenrealities/pretext": "^0.1.4",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.3.1",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "@extractus/article-extractor": "^9.0.1",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "fast-xml-parser": "^5.11.2",
+    "html-to-text": "^10.0.1",
+    "oxlint": "^1.89.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5"
+  },
+  "description": "Farol Custom \u2014 leitor RSS personalizado para \u00f3culos Even Realities G2"
+}

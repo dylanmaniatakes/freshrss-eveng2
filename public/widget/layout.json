@@ -1,0 +1,122 @@
+{
+  "card": {
+    "containerTotalNum": 5,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "head",
+        "xPosition": 12,
+        "yPosition": 8,
+        "width": 328,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "src1",
+        "xPosition": 12,
+        "yPosition": 44,
+        "width": 328,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "ctop1",
+        "xPosition": 12,
+        "yPosition": 72,
+        "width": 328,
+        "height": 112,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "src2",
+        "xPosition": 12,
+        "yPosition": 196,
+        "width": 328,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "ctop2",
+        "xPosition": 12,
+        "yPosition": 224,
+        "width": 328,
+        "height": 56,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  },
+  "expanded": {
+    "containerTotalNum": 7,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "head",
+        "xPosition": 16,
+        "yPosition": 4,
+        "width": 544,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "src1",
+        "xPosition": 16,
+        "yPosition": 36,
+        "width": 544,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "xtop1",
+        "xPosition": 16,
+        "yPosition": 64,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "src2",
+        "xPosition": 16,
+        "yPosition": 120,
+        "width": 544,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "xtop2",
+        "xPosition": 16,
+        "yPosition": 148,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 6,
+        "containerName": "src3",
+        "xPosition": 16,
+        "yPosition": 204,
+        "width": 544,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 7,
+        "containerName": "xtop3",
+        "xPosition": 16,
+        "yPosition": 232,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  }
+}
