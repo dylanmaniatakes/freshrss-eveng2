@@ -40,7 +40,7 @@ test('manifesto: cada container tem ligação e cada ligação acha dado no fixt
   assert.ok(manifest.data.interval >= 60);
   assert.equal(manifest.data.endpoint, manifest.data.request.url);
   assert.equal(manifest.data.request.method, 'GET');
-  assert.match(manifest.data.endpoint, /^https:\/\/dylanmaniatakes\.github\.io\//);
+  assert.match(manifest.data.endpoint, /^https:\/\/farol\.tngg\.cc\//);
   assert.equal(manifest.timer, undefined);
   assert.equal(manifest.endpoint_notif, undefined);
   const names = new Set(Object.values(layout).flatMap((view) => view.textObject.map((box) => box.containerName)));
@@ -82,7 +82,7 @@ test('uma manchete por veículo, na ordem da edição', () => {
 test('o horário sai em Brasília e ganha a data em outro dia', () => {
   const now = Date.parse('2026-12-08T15:00:00Z');
   assert.equal(stampOf('2026-12-08T13:52:00Z', now), '10:52');
-  assert.equal(stampOf('2026-12-07T13:52:00Z', now), '07/12 10:52');
+  assert.equal(stampOf('2026-12-07T13:52:00Z', now), '12/07 10:52');
   assert.equal(stampOf('inválido', now), '');
 });
 

@@ -7,10 +7,10 @@
   },
   "data": {
     "interval": 900,
-    "endpoint": "https://dylanmaniatakes.github.io/farol-noticias-custom/data/widget.json",
+    "endpoint": "https://farol.tngg.cc/data/widget.json",
     "request": {
       "method": "GET",
-      "url": "https://dylanmaniatakes.github.io/farol-noticias-custom/data/widget.json"
+      "url": "https://farol.tngg.cc/data/widget.json"
     },
     "responseMap": {
       "head": "$.head",

@@ -27,6 +27,7 @@ const argValue = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback
 }
 const SOURCES_FILE = argValue('--sources', process.env.FAROL_SOURCES || '')
+const ONLY_SOURCES = args.includes('--only-sources')
 function normalizeSource(raw, index) {
   if (!raw || typeof raw !== 'object') return null
   const feed = String(raw.feed || raw.url || '').trim()
@@ -82,6 +83,14 @@ if (SOURCES_FILE) {
 }
 const CONFIGURED = new Map(CONFIG_SOURCES.map((item) => [item.name, item]))
 const SOURCES = (() => {
+  if (ONLY_SOURCES) {
+    const out = []
+    for (const [index, item] of CONFIG_SOURCES.entries()) {
+      const normalized = normalizeSource(item, index)
+      if (normalized) out.push(normalized)
+    }
+    return out
+  }
   const merged = DEFAULT_SOURCES.map((source) => CONFIGURED.get(source.name) ? { ...source, ...CONFIGURED.get(source.name), id: source.id } : source)
   const extras = CONFIG_SOURCES.filter((item) => !DEFAULT_SOURCES.some((source) => source.name === item.name))
   for (const extra of extras) {

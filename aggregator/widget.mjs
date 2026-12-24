@@ -17,12 +17,13 @@ export const WIDGET = {
 export const WIDGET_MAX_BYTES = 500
 const ZONE = 'America/Sao_Paulo'
 
-const clockFormat = new Intl.DateTimeFormat('pt-BR', {
+const clockFormat = new Intl.DateTimeFormat('en-US', {
   hour: '2-digit',
   minute: '2-digit',
+  hour12: false,
   timeZone: ZONE,
 })
-const dayFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: ZONE })
+const dayFormat = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: '2-digit', timeZone: ZONE })
 
 const utf8 = (text) => Buffer.byteLength(text, 'utf8')
 
@@ -56,8 +57,12 @@ export function pickStories(articles, count) {
   const seen = new Set()
   const out = []
   for (const article of articles ?? []) {
-    if (!article?.title || seen.has(article.sourceId)) continue
-    seen.add(article.sourceId)
+    if (!article?.title) continue
+    let host = article.sourceId
+    try { host = new URL(article.url).hostname.replace(/^www\./i, '') } catch { /* keep sourceId */ }
+    const key = `${article.sourceId}|${host}`
+    if (seen.has(key)) continue
+    seen.add(key)
     out.push(article)
     if (out.length === count) break
   }
@@ -89,7 +94,7 @@ export function buildWidget(latest, nowMs = Date.now()) {
   return {
     generatedAt: latest?.generatedAt ?? new Date(nowMs).toISOString(),
     head,
-    total: stories.length ? `${latest?.total ?? 0} matérias` : 'No news right now',
+    total: stories.length ? `${latest?.total ?? 0} stories` : 'No news right now',
     card: {
       src1: label(first),
       top1: first ? fitLines(first.title, WIDGET.card.headlineLines, WIDGET.card.width) : 'No news right now',
