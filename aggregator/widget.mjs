@@ -89,7 +89,7 @@ export function buildWidget(latest, nowMs = Date.now()) {
     const name = source?.short || source?.name || ''
     return [name.toUpperCase(), stampOf(article.publishedAt, nowMs)].filter(Boolean).join(' · ')
   }
-  const head = `FAROL CUSTOM${Number.isFinite(generatedMs) ? ` · ${clockFormat.format(generatedMs)}` : ''}`
+  const head = `FRESHRSS${Number.isFinite(generatedMs) ? ` · ${clockFormat.format(generatedMs)}` : ''}`
   const [first, second, third] = stories
   return {
     generatedAt: latest?.generatedAt ?? new Date(nowMs).toISOString(),

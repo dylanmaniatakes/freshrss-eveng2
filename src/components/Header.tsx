@@ -29,7 +29,7 @@ export function Header({ updatedAt, online, totalSources, savedCount, onSaved, o
           <BeaconMark size={22} />
         </span>
         <div className="topbar__word">
-          <span className="wordmark">Farol Custom</span>
+          <span className="wordmark">FreshRSS</span>
           <span className="topbar__sub">{t('seu feed de notícias')}</span>
         </div>
       </div>

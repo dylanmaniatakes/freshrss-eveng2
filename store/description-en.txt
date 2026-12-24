@@ -1,4 +1,4 @@
-Farol Custom connects directly to your FreshRSS instance and turns your feeds, categories, and latest articles into one editorial edition built for your phone and your Even Realities G2 glasses.
+FreshRSS connects directly to your FreshRSS instance and turns your feeds, categories, and latest articles into one editorial edition built for your phone and your Even Realities G2 glasses.
 
 Connect your FreshRSS instance in Settings and read on the glasses with a high-contrast text interface: a focused headline card, source filters, saved articles, and a Dashboard widget with the latest headlines.
 

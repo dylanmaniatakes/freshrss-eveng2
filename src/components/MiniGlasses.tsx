@@ -31,7 +31,7 @@ export function MiniGlasses({
       <div className="mini-glasses__screen">
         <div className="mini-glasses__top">
           <span className="mini-glasses__mark" aria-hidden="true"><i /><i /><i /><b /></span>
-          <span>FAROL CUSTOM  ·  {(filterName ?? t('TUDO')).toUpperCase()}  ·  {now}</span>
+          <span>FRESHRSS  ·  {(filterName ?? t('TUDO')).toUpperCase()}  ·  {now}</span>
         </div>
         {focus ? (
           <div className="mini-glasses__card">

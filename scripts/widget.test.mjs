@@ -99,7 +99,7 @@ test('buildWidget: resposta completa, dentro de 512 bytes por campo, e vazia sem
     ],
   };
   const widget = buildWidget(latest, now);
-  assert.equal(widget.head, 'FAROL CUSTOM · 11:58');
+  assert.equal(widget.head, 'FRESHRSS · 11:58');
   assert.equal(widget.card.src1, 'G1 · 11:50');
   assert.equal(widget.card.src2, 'VALOR · 11:40');
   assert.equal(widget.expanded.src3, '');

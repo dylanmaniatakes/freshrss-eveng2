@@ -1,5 +1,5 @@
 {
-  "name": "farol-noticias",
+  "name": "freshrss-even-g2",
   "private": true,
   "version": "1.3.0",
   "type": "module",
@@ -37,5 +37,5 @@
     "typescript": "~7.0.2",
     "vite": "^8.3.5"
   },
-  "description": "Farol Custom \u2014 leitor RSS personalizado para \u00f3culos Even Realities G2"
+  "description": "FreshRSS for Even Realities G2 glasses"
 }

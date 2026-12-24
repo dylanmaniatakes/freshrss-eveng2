@@ -148,10 +148,10 @@ const EN: Record<string, string> = {
   'Ainda só temos o resumo — abra no celular': 'Still only the summary — open on the phone',
   'Buscar texto completo': 'Get full text',
   'Buscando texto completo…': 'Getting full text…',
-  'Esta matéria chegou ao Farol Custom apenas com o resumo. Tente buscar o texto completo (versão pública ou arquivada) ou abra o original.':
-    'This story reached Farol Custom as a summary only. Try the full text (public or archived version) or open the original.',
-  'Esta matéria ainda não tem texto completo no Farol Custom. Abra a versão original no celular.':
-    'This story does not have the full text on Farol Custom yet. Open the original on your phone.',
+  'Esta matéria chegou ao FreshRSS apenas com o resumo. Tente buscar o texto completo (versão pública ou arquivada) ou abra o original.':
+    'This story reached FreshRSS as a summary only. Try the full text (public or archived version) or open the original.',
+  'Esta matéria ainda não tem texto completo no FreshRSS. Abra a versão original no celular.':
+    'This story does not have the full text on FreshRSS yet. Open the original on your phone.',
   'O farol ainda não acendeu': 'The beacon is not lit yet',
   'Não recebemos a edição de hoje. Verifique sua conexão e puxe a atualização — o serviço publica notícias a cada 15 minutos.':
     'We have not received today’s edition. Check your connection and pull to refresh — the service publishes news every 15 minutes.',
@@ -332,7 +332,7 @@ const EN: Record<string, string> = {
   'Abrir endpoint de dados': 'Open data endpoint',
   'Limpar cache': 'Clear cache',
   'Limpar o cache de notícias? Seus salvos continuam guardados.': 'Clear the news cache? Your saved stories are kept.',
-  'Cache limpo. O Farol Custom vai buscar novidades.': 'Cache cleared. Farol Custom will look for updates.',
+  'Cache limpo. O FreshRSS vai buscar novidades.': 'Cache cleared. FreshRSS will look for updates.',
   'Mantém os salvos no celular': 'Keeps saved stories on the phone',
   'Salvos offline': 'Saved offline',
   'no Even Hub': 'in Even Hub',
@@ -380,7 +380,7 @@ const EN: Record<string, string> = {
   '◀  Voltar à leitura': '◀  Back to reading',
   '▶  Atualizar notícias': '▶  Refresh news',
   '▷  Filtrar por fonte': '▷  Filter by source',
-  '×  Sair do Farol Custom': '×  Exit Farol Custom',
+  '×  Sair do FreshRSS': '×  Exit FreshRSS',
   '●  Todas as fontes': '●  All sources',
   'NADA SALVO AINDA': 'NOTHING SAVED YET',
   'Abra uma matéria e toque': 'Open a story and tap',
@@ -395,8 +395,8 @@ const EN: Record<string, string> = {
   '! SEM CONEXÃO — TENTE DE NOVO': '! NO CONNECTION — TRY AGAIN',
   'Modo navegador — sem óculos conectados': 'Browser mode — no glasses connected',
   'falha ao iniciar': 'failed to start',
-  '(Resumo do Farol Custom. A íntegra está disponível no site da fonte.)':
-    '(Farol Custom summary. The full story is available on the source site.)',
+  '(Resumo do FreshRSS. A íntegra está disponível no site da fonte.)':
+    '(FreshRSS summary. The full story is available on the source site.)',
   '▲ ▼  navegar e virar página': '▲ ▼  navigate and turn page',
   '●    abrir a matéria': '●    open the story',
   'Menu: atualizar, filtrar, salvos': 'Menu: refresh, filter, saved',

@@ -83,7 +83,7 @@ const BODY_W = 560
 const BODY_H = 216
 const BRIGHT = 4
 const DIM = 2
-const APP = 'FAROL CUSTOM'
+const APP = 'FRESHRSS'
 const OPEN_TIMEOUT_MS = 8000
 const SPINNER_INTERVAL_MS = 250
 const SPLASH_INTERVAL_MS = 250
@@ -601,10 +601,10 @@ export class GlassesUI {
   private paginateArticle(article: ArticleFull): string[] {
     const body =
       (article.content || article.summary || '').trim() ||
-      t('Esta matéria ainda não tem texto completo no Farol Custom. Abra a versão original no celular.')
+      t('Esta matéria ainda não tem texto completo no FreshRSS. Abra a versão original no celular.')
     const note = article.full
       ? ''
-      : `\n\n${t('(Resumo do Farol Custom. A íntegra está disponível no site da fonte.)')}`
+      : `\n\n${t('(Resumo do FreshRSS. A íntegra está disponível no site da fonte.)')}`
     // O veículo já está no cabeçalho: o corpo começa na manchete.
     const text = `${article.title}\n\n${t('{n} min de leitura', { n: article.readingMin })}\n\n${body}${note}\n\n– ${APP}`
     return paginate(text, { width: BODY_W, height: BODY_H })
@@ -1205,7 +1205,7 @@ export class GlassesUI {
     this.actions.push(() => this.deps.setLanguageSetting(currentLanguage() === 'pt' ? 'en' : 'pt'))
     items.push(t('◈  Como usar'))
     this.actions.push(() => this.renderHelp())
-    items.push(t('×  Sair do Farol Custom'))
+    items.push(t('×  Sair do FreshRSS'))
     this.actions.push(() => this.exit())
 
     const subtitle =

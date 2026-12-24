@@ -317,7 +317,7 @@ export function SettingsView({
           onClick={async () => {
             if (!window.confirm(t('Limpar o cache de notícias? Seus salvos continuam guardados.'))) return
             await onClearCache()
-            onToast(t('Cache limpo. O Farol Custom vai buscar novidades.'))
+            onToast(t('Cache limpo. O FreshRSS vai buscar novidades.'))
           }}
         >
           <span className="setting-row__icon"><TrashIcon size={18} /></span>
@@ -342,7 +342,7 @@ export function SettingsView({
       <footer className="about">
         <span className="about__mark" aria-hidden="true">◈</span>
         <div>
-          <strong>Farol Custom</strong>
+          <strong>FreshRSS</strong>
           <span>{t('version 1.3.0 · made for Even Realities G2')}</span>
           <button className="about__link" onClick={() => window.open('https://github.com/dylanmaniatakes/farol-noticias-custom/', '_blank', 'noopener')}>
             github.com/dylanmaniatakes/farol-noticias-custom <ExternalIcon size={12} />

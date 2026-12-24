@@ -1,12 +1,12 @@
-# Farol Custom
+# FreshRSS
 
 > **News beyond the obvious.**
 >
-> **Based on Além dos Pontos** by André Badini. This fork adds **custom RSS / FreshRSS feeds** and a configurable data endpoint for the **Even Realities G2** glasses and phone.
+> **This project was originally forked from Farol / Além dos Pontos by André Badini.** The original project and much of the heavy work — design, HUD implementation, aggregator, and editorial concept — are his. This fork reworks it around a FreshRSS instance and adds the per-user widget backend. Not affiliated with the upstream FreshRSS RSS server project.
 >
 > **Repository and data:** `farol-noticias-custom`.
 
-![Farol Custom on phone](store/screenshots/home-light.png)
+![FreshRSS on phone](store/screenshots/home-light.png)
 
 <p align="center">
   <img src="store/screenshots/glasses-home.png" width="576" alt="News list on the G2 display" />
@@ -15,7 +15,7 @@
 
 ## What it is
 
-Farol Custom connects directly to your FreshRSS instance and turns its feeds, categories, and latest articles into one editorial edition for your phone and Even Realities G2 glasses.
+FreshRSS connects directly to your FreshRSS instance and turns its feeds, categories, and latest articles into one editorial edition for your phone and Even Realities G2 glasses.
 
 On the phone, the app has its own editorial interface (paper, ink, and Even yellow) for browsing, filtering by category and source, searching by voice or keyboard, reading full articles, and saving what matters. On the glasses, a high-contrast text interface designed for 576 × 288, with four headlines per screen, line-by-line pagination, and a gesture-driven action menu.
 
@@ -110,7 +110,7 @@ The widget cannot read the app's runtime data: Even Hub widgets are fetched by t
 | Revista Fórum | Magazine | `revistaforum.com.br/feed/` |
 | Diário do Centro do Mundo | Portal | `diariodocentrodomundo.com.br/feed/` |
 
-> News content belongs to the outlets that publish it. Farol Custom only organizes public feeds, credits the source, and links to the original. To request removal of a piece of content, open an issue.
+> News content belongs to the outlets that publish it. FreshRSS only organizes public feeds, credits the source, and links to the original. To request removal of a piece of content, open an issue.
 
 ## Glasses gestures
 
@@ -120,7 +120,7 @@ The widget cannot read the app's runtime data: Even Hub widgets are fetched by t
 | 1 tap | open the article | open actions | choose action |
 | 2 taps | open the menu | open actions | go back |
 
-In the menu: **▶ Refresh news**, **▷ Filter by source**, **★ Saved articles**, **◈ How to use**, and **× Exit Farol Custom**. The footer shows the current page, a progress bar, and a gesture hint.
+In the menu: **▶ Refresh news**, **▷ Filter by source**, **★ Saved articles**, **◈ How to use**, and **× Exit FreshRSS**. The footer shows the current page, a progress bar, and a gesture hint.
 
 ## Running locally
 

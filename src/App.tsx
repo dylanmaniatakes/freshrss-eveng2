@@ -575,12 +575,12 @@ export default function App() {
   /* idioma -------------------------------------------------------------- */
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
-    document.title = 'Farol Custom · RSS for Even G2'
+    document.title = 'FreshRSS · RSS for Even G2'
     const meta = document.querySelector('meta[name="description"]')
     if (meta) {
       meta.setAttribute(
         'content',
-        'Farol Custom — custom RSS news on your phone and Even Realities G2 glasses.',
+        'FreshRSS — custom RSS news on your phone and Even Realities G2 glasses.',
       )
     }
     void glassesRef.current?.setLanguage()

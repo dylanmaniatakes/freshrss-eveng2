@@ -101,7 +101,7 @@ def widget_for(url, user, auth):
     now = time.strftime('%H:%M')
     return {
         'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-        'head': f'FAROL CUSTOM · {now}',
+        'head': f'FRESHRSS · {now}',
         'total': f"{stream_data.get('total_items', len(stream_data.get('items', [])))} stories",
         'card': {
             'src1': label(first), 'top1': cut(first['title']),
