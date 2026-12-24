@@ -42,7 +42,7 @@ When the API is unavailable (common in the Even Hub WebView), the app **does not
 
 ## Third-party content
 
-News headlines, summaries, and articles belong to the outlets that published them. The app only organizes public feeds, credits the source, and links to the original. Correction or removal requests can be filed at <https://github.com/dylanmaniatakes/farol-noticias-custom/issues>.
+News headlines, summaries, and articles belong to the outlets that published them. The app only organizes public feeds, credits the source, and links to the original. Correction or removal requests can be filed at <https://github.com/dylanmaniatakes/freshrss-eveng2/issues>.
 
 ## Children
 
@@ -54,5 +54,5 @@ Changes to this policy will be published on this page and in the project reposit
 
 ## Contact
 
-- Issues: <https://github.com/dylanmaniatakes/farol-noticias-custom/issues>
-- Repository: <https://github.com/dylanmaniatakes/farol-noticias-custom>
+- Issues: <https://github.com/dylanmaniatakes/freshrss-eveng2/issues>
+- Repository: <https://github.com/dylanmaniatakes/freshrss-eveng2>

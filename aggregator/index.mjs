@@ -961,7 +961,7 @@ code{background:#1a1a18;padding:3px 6px;border-radius:6px;color:#fef991} a{color
 </style></head><body><main><span class="k">farol custom · open data</span><h1>News from your feeds,<br>at a glance.</h1>
 <p>Static snapshot that powers the <strong>FreshRSS</strong> app on Even Realities G2 glasses.</p>
 <p><strong>${list.length}</strong> stories · <strong>${okCount}/${SOURCES.length}</strong> sources online · updated ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} .</p>
-<p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacy</a> · <a href="https://github.com/dylanmaniatakes/farol-noticias-custom">source</a></p>
+<p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacy</a> · <a href="https://github.com/dylanmaniatakes/freshrss-eveng2">source</a></p>
 <p style="font-size:12px;color:#6d6a62">Automatic updates every 15 minutes via GitHub Actions. Third-party content; rights belong to the original publishers.</p></main></body></html>`,
   )
 
@@ -978,7 +978,7 @@ a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 <h1>Privacy,<br>without the fine print.</h1>
 <p>FreshRSS is a news reader for Even Realities G2 glasses. It has no login, asks for no personal data, and uses no trackers.</p>
 <h2>What the app does</h2>
-<p>The app downloads a public headlines and articles file from <a href="https://dylanmaniatakes.github.io/farol-noticias-custom/data/latest.json">dylanmaniatakes.github.io/farol-noticias-custom</a>, maintained by a bot that reads the public RSS feeds listed in the app. No information about you is sent in that request.</p>
+<p>The app downloads a public headlines and articles file from <a href="https://dylanmaniatakes.github.io/freshrss-eveng2/data/latest.json">dylanmaniatakes.github.io/freshrss-eveng2</a>, maintained by a bot that reads the public RSS feeds listed in the app. No information about you is sent in that request.</p>
 <h2>What stays on your phone</h2>
 <p>Bookmarks, settings, edition cache, and the last open article stay in Even Hub local storage (or browser storage in development mode). They never leave your device. Uninstalling the app may remove this data.</p>
 <h2>Voice search</h2>
@@ -988,7 +988,7 @@ a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 <h2>Third-party content</h2>
 <p>News belongs to the publishers that published it. FreshRSS only organizes public feeds and always credits the source and original link. To request removal of content from the aggregator, open an issue in the project repository.</p>
 <h2>Contact</h2>
-<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/farol-noticias-custom/issues">github.com/dylanmaniatakes/farol-noticias-custom/issues</a>.</p>
+<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a>.</p>
 <p><small>Last updated: ${new Date().toLocaleDateString('en-US', { timeZone: 'America/Sao_Paulo' })} · FreshRSS 1.3.0</small></p>
 </main></body></html>`,
   )

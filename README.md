@@ -4,7 +4,7 @@
 >
 > **This project was originally forked from Farol / Além dos Pontos by André Badini.** The original project and much of the heavy work — design, HUD implementation, aggregator, and editorial concept — are his. This fork reworks it around a FreshRSS instance and adds the per-user widget backend. Not affiliated with the upstream FreshRSS RSS server project.
 >
-> **Repository and data:** `farol-noticias-custom`.
+> **Repository and data:** `freshrss-eveng2`.
 
 ![FreshRSS on phone](store/screenshots/home-light.png)
 

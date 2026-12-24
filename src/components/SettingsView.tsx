@@ -344,8 +344,8 @@ export function SettingsView({
         <div>
           <strong>FreshRSS</strong>
           <span>{t('version 1.3.0 · made for Even Realities G2')}</span>
-          <button className="about__link" onClick={() => window.open('https://github.com/dylanmaniatakes/farol-noticias-custom/', '_blank', 'noopener')}>
-            github.com/dylanmaniatakes/farol-noticias-custom <ExternalIcon size={12} />
+          <button className="about__link" onClick={() => window.open('https://github.com/dylanmaniatakes/freshrss-eveng2/', '_blank', 'noopener')}>
+            github.com/dylanmaniatakes/freshrss-eveng2 <ExternalIcon size={12} />
           </button>
         </div>
         <span className="about__check"><CheckIcon size={16} /></span>
