@@ -3,11 +3,12 @@ import { loadLatestCache, readCachedArticle, saveLatestCache, cacheArticle } fro
 import { t } from './i18n'
 
 const DEFAULT_BASE = 'https://farol.tngg.cc/data'
+const SITE_BASE = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/$/, '').replace(/\/data$/, '') || 'https://farol.tngg.cc'
 const REMOTE_BASE = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/$/, '') || DEFAULT_BASE
 const LOCAL_BASE = new URL('./data', document.baseURI).href.replace(/\/$/, '')
 
 const TIMEOUT_LATEST = 5000
-const TIMEOUT_ARTICLE = 8000
+const TIMEOUT_ARTICLE = 15000
 
 export const DATA_ENDPOINT = REMOTE_BASE
 
@@ -146,6 +147,21 @@ export async function fetchArticle(meta: ArticleMeta, force = false, customBase?
     } catch {
       /* próxima origem */
     }
+  }
+
+  // FreshRSS articles: extract full text through the farol.tngg.cc article endpoint.
+  try {
+    const res = await fetchJson<{ content?: string; full?: boolean }>(
+      `${SITE_BASE}/article?url=${encodeURIComponent(meta.url)}`,
+      TIMEOUT_ARTICLE,
+    )
+    if (res?.content && res.content.length > 200) {
+      const article: ArticleFull = { ...meta, content: res.content, full: res.full ?? res.content.length > 450 }
+      void cacheArticle(article as unknown as { id: string } & Record<string, unknown>)
+      return article
+    }
+  } catch {
+    /* keep summary */
   }
 
   if (cached?.content) return cached

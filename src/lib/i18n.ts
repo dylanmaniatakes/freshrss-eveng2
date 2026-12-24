@@ -477,4 +477,8 @@ const EN: Record<string, string> = {
   'Esses feeds são gravados como fonte do seu snapshot quando o agregador roda com --sources. O widget do painel usa o mesmo snapshot.': 'These feeds become a source in your snapshot when the aggregator runs with --sources. The Dashboard widget uses the same snapshot.',
   'version 1.3.0 · made for Even Realities G2': 'version 1.3.0 · made for Even Realities G2',
 
+  'Configure o FreshRSS nos Ajustes': 'Set up FreshRSS in Settings',
+  'FreshRSS atualizado': 'FreshRSS updated',
+  'Esta matéria chegou ao Além dos Pontos apenas com o resumo. Tente buscar o texto completo (versão pública ou arquivada) ou abra o original.': 'This story arrived as a summary only. Try fetching the full text (public or archived version) or open the original.',
+
 }
