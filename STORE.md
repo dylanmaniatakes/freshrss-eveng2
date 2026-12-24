@@ -25,15 +25,11 @@ Already complete. Files: `store/icon-24.png` (portal/CLI), `store/icon-1024.png`
 ## 3. Cover and screenshots
 
 - **Cover:** `store/cover.png` (1600×900) — fresh cover using the current app and G2 preview.
-- **Screenshot order:**
+- **Screenshot order (all refreshed from the current app):**
   1. `store/screenshots/home-light.png` — phone home with live FreshRSS stories
   2. `store/screenshots/glasses-home.png` — G2 display preview (576×288)
   3. `store/screenshots/reader.png` — full article reader
-  4. `store/screenshots/settings-glasses.png` — settings and glasses preview
-  5. `store/screenshots/sources.png` — FreshRSS feeds / source filters
-  6. `store/screenshots/saved.png` — saved articles
-  7. `store/screenshots/search.png` — search
-- Old `glasses-article.png` is a solid green placeholder and should not be uploaded.
+- The older `settings*.png`, `sources.png`, `saved.png`, `search.png`, `home-dark.png`, and `glasses-*.png` files are from the previous UI; don't upload them until refreshed. `glasses-article.png` is a solid green placeholder.
 
 ## 4. App description
 
