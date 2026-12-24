@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="store/screenshots/glasses-home.png" width="576" alt="News list on the G2 display" />
-  <img src="store/screenshots/glasses-article.png" width="576" alt="Article reading view on the G2 display" />
+  <img src="store/screenshots/reader.png" width="320" alt="Article reading view in the app" />
 </p>
 
 ## What it is
