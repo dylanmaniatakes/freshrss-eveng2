@@ -952,7 +952,7 @@ code{background:#1a1a18;padding:3px 6px;border-radius:6px;color:#fef991} a{color
 </style></head><body><main><span class="k">alemdospontos · dados abertos</span><h1>Notícias do Brasil,<br>num olhar.</h1>
 <p>Snapshot estático que alimenta o plugin <strong>Além dos Pontos</strong> nos óculos Even Realities G2.</p>
 <p><strong>${list.length}</strong> matérias · <strong>${okCount}/${SOURCES.length}</strong> fontes no ar · atualizado em ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (Brasília).</p>
-<p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacidade</a> · <a href="https://github.com/andrebadini/farol-noticias">código</a></p>
+<p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacidade</a> · <a href="https://github.com/dylanmaniatakes/farol-noticias-custom">código</a></p>
 <p style="font-size:12px;color:#6d6a62">Atualização automática a cada 15 minutos via GitHub Actions. Conteúdo de terceiros; os direitos são dos veículos originais.</p></main></body></html>`,
   )
 
@@ -969,7 +969,7 @@ a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 <h1>Privacidade,<br>sem letra miúda.</h1>
 <p>Além dos Pontos é um leitor de notícias para os óculos Even Realities G2. Ele não tem login, não pede dados pessoais e não usa rastreadores.</p>
 <h2>O que o app faz</h2>
-<p>O app baixa um arquivo público de manchetes e matérias do endereço <a href="https://andrebadini.github.io/farol-noticias/data/latest.json">andrebadini.github.io/farol-noticias</a>, mantido por um robô que lê os feeds RSS públicos dos veículos citados no app. Nenhuma informação sua é enviada nesse pedido.</p>
+<p>O app baixa um arquivo público de manchetes e matérias do endereço <a href="https://dylanmaniatakes.github.io/farol-noticias-custom/data/latest.json">dylanmaniatakes.github.io/farol-noticias-custom</a>, mantido por um robô que lê os feeds RSS públicos dos veículos citados no app. Nenhuma informação sua é enviada nesse pedido.</p>
 <h2>O que fica no seu celular</h2>
 <p>Favoritos, ajustes, cache da edição e a última matéria aberta ficam no armazenamento local do Even Hub (ou no armazenamento do navegador, em modo de desenvolvimento). Eles não saem do seu aparelho. Ao desinstalar o app, esses dados podem ser removidos pelo sistema.</p>
 <h2>Busca por voz</h2>
@@ -979,7 +979,7 @@ a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 <h2>Conteúdo de terceiros</h2>
 <p>As notícias pertencem aos veículos que as publicaram. O Farol apenas organiza os feeds públicos e sempre indica a fonte e o link original. Para pedir a remoção de um conteúdo do agregador, abra uma issue no repositório do projeto.</p>
 <h2>Contato</h2>
-<p>Dúvidas, sugestões ou remoção de conteúdo: <a href="https://github.com/andrebadini/farol-noticias/issues">github.com/andrebadini/farol-noticias/issues</a>.</p>
+<p>Dúvidas, sugestões ou remoção de conteúdo: <a href="https://github.com/dylanmaniatakes/farol-noticias-custom/issues">github.com/dylanmaniatakes/farol-noticias-custom/issues</a>.</p>
 <p><small>Última atualização: ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} · Além dos Pontos 1.0.0</small></p>
 </main></body></html>`,
   )

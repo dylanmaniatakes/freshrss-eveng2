@@ -11,7 +11,7 @@
       "name": "network",
       "desc": "Busca o feed do Farol Custom e configurações no seu endpoint.",
       "whitelist": [
-        "https://andrebadini.github.io"
+        "https://dylanmaniatakes.github.io"
       ]
     }
   ],

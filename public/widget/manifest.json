@@ -7,10 +7,10 @@
   },
   "data": {
     "interval": 900,
-    "endpoint": "https://andrebadini.github.io/farol-noticias/data/widget.json",
+    "endpoint": "https://dylanmaniatakes.github.io/farol-noticias-custom/data/widget.json",
     "request": {
       "method": "GET",
-      "url": "https://andrebadini.github.io/farol-noticias/data/widget.json"
+      "url": "https://dylanmaniatakes.github.io/farol-noticias-custom/data/widget.json"
     },
     "responseMap": {
       "head": "$.head",
@@ -28,7 +28,7 @@
     "config": {},
     "response": {
       "generatedAt": "2026-12-08T14:00:00.000Z",
-      "head": "ALÉM DOS PONTOS · 11:00",
+      "head": "FAROL CUSTOM · 11:00",
       "total": "560 matérias",
       "card": {
         "src1": "G1 · 10:52",

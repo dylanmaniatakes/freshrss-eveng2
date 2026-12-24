@@ -40,7 +40,7 @@ test('manifesto: cada container tem ligação e cada ligação acha dado no fixt
   assert.ok(manifest.data.interval >= 60);
   assert.equal(manifest.data.endpoint, manifest.data.request.url);
   assert.equal(manifest.data.request.method, 'GET');
-  assert.match(manifest.data.endpoint, /^https:\/\/andrebadini\.github\.io\//);
+  assert.match(manifest.data.endpoint, /^https:\/\/dylanmaniatakes\.github\.io\//);
   assert.equal(manifest.timer, undefined);
   assert.equal(manifest.endpoint_notif, undefined);
   const names = new Set(Object.values(layout).flatMap((view) => view.textObject.map((box) => box.containerName)));

@@ -347,8 +347,8 @@ export function SettingsView({
         <div>
           <strong>Além dos Pontos</strong>
           <span>{t('versão 1.0.3 · feito para Even Realities G2')}</span>
-          <button className="about__link" onClick={() => window.open('https://andrebadini.github.io/farol-noticias/', '_blank', 'noopener')}>
-            andrebadini.github.io/farol-noticias <ExternalIcon size={12} />
+          <button className="about__link" onClick={() => window.open('https://github.com/dylanmaniatakes/farol-noticias-custom/', '_blank', 'noopener')}>
+            github.com/dylanmaniatakes/farol-noticias-custom <ExternalIcon size={12} />
           </button>
         </div>
         <span className="about__check"><CheckIcon size={16} /></span>

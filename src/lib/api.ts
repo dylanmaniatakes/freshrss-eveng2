@@ -2,7 +2,7 @@ import type { ArticleFull, ArticleMeta, LatestPayload, LoadOrigin } from '../typ
 import { loadLatestCache, readCachedArticle, saveLatestCache, cacheArticle } from './storage'
 import { t } from './i18n'
 
-const DEFAULT_BASE = 'https://andrebadini.github.io/farol-noticias/data'
+const DEFAULT_BASE = 'https://dylanmaniatakes.github.io/farol-noticias-custom/data'
 const REMOTE_BASE = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/$/, '') || DEFAULT_BASE
 const LOCAL_BASE = new URL('./data', document.baseURI).href.replace(/\/$/, '')
 
