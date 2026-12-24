@@ -1,10 +1,8 @@
-import type { ArticleMeta, CustomFeed, LatestPayload, SavedIndexEntry, Settings, SourceInfo } from '../types'
-import { resolveDataBase } from '../lib/api'
+import type { ArticleMeta, LatestPayload, SavedIndexEntry, Settings, SourceInfo } from '../types'
 import { generatedLabel } from '../lib/time'
 import { resolveLanguage, t } from '../lib/i18n'
 import type { GlassesStatus } from '../lib/glasses'
 import { MiniGlasses } from './MiniGlasses'
-import { CustomFeedsCard } from './CustomFeedsCard'
 import { FreshRssCard } from './FreshRssCard'
 import {
   BookmarkIcon,
@@ -35,8 +33,6 @@ const INTERVALS = [
 
 export function SettingsView({
   settings,
-  customFeeds,
-  onCustomFeeds,
   onChange,
   glasses,
   latest,
@@ -55,8 +51,6 @@ export function SettingsView({
   onToast,
 }: {
   settings: Settings
-  customFeeds: CustomFeed[]
-  onCustomFeeds: (next: CustomFeed[]) => void
   onChange: (patch: Partial<Settings>) => void
   glasses: GlassesStatus
   latest: LatestPayload | null
@@ -271,14 +265,6 @@ export function SettingsView({
         onToast={onToast}
       />
 
-      <CustomFeedsCard
-        feeds={customFeeds}
-        dataBase={settings.dataBase ?? ''}
-        onChange={onCustomFeeds}
-        onDataBase={(value) => onChange({ dataBase: value })}
-        onToast={onToast}
-      />
-
       <div className="settings-card settings-card--glasses" id="glasses-card">
         <div className="settings-card__head">
           <h2>Even Realities G2</h2>
@@ -325,19 +311,6 @@ export function SettingsView({
       <div className="settings-card">
         <div className="settings-card__head">
           <h2>{t('Dados e privacidade')}</h2>
-        </div>
-        <div className="setting-row">
-          <div>
-            <span className="setting-row__label">{t('Snapshots de notícias')}</span>
-            <span className="setting-row__desc data-endpoint">{resolveDataBase(settings.dataBase).replace('https://', '')}</span>
-          </div>
-          <button
-            className="icon-btn icon-btn--soft"
-            aria-label={t('Abrir endpoint de dados')}
-            onClick={() => window.open(`${resolveDataBase(settings.dataBase)}/data/latest.json`, '_blank', 'noopener')}
-          >
-            <ExternalIcon size={17} />
-          </button>
         </div>
         <button
           className="setting-row setting-row--button"

@@ -15,7 +15,7 @@
 
 ## What it is
 
-Farol Custom turns public RSS feeds — plus any custom feeds you add, such as a FreshRSS shared query — into one editorial edition, refreshed by a bot every 15 minutes.
+Farol Custom connects directly to your FreshRSS instance and turns its feeds, categories, and latest articles into one editorial edition for your phone and Even Realities G2 glasses.
 
 On the phone, the app has its own editorial interface (paper, ink, and Even yellow) for browsing, filtering by category and source, searching by voice or keyboard, reading full articles, and saving what matters. On the glasses, a high-contrast text interface designed for 576 × 288, with four headlines per screen, line-by-line pagination, and a gesture-driven action menu.
 
@@ -24,9 +24,8 @@ The plugin is a web app (Vite + React + TypeScript) that runs inside the Even Hu
 ## Features
 
 - **Mix sources** toggle: interleaves stories from different outlets so the same source does not appear back-to-back.
-- **Custom feeds** in Settings: add `Name | URL` lines or a JSON list, stored on the phone. Supports FreshRSS shared-query URLs and any RSS/Atom feed.
-- **Configurable snapshot endpoint**: point the app at your own `latest.json` / `widget.json` host.
-- **23 built-in news sources** in one place, with editorial diversity on the home screen (at most 2 headlines per outlet).
+- **FreshRSS is the only source**: enter your instance URL, username, and API password or token in Settings. Feeds and categories come from FreshRSS; add or remove feeds inside FreshRSS itself.
+- **No built-in outlets and no multiple-source setup**.
 - **Always-fresh edition**: GitHub Actions bot every 15 minutes; the app checks for updates every 15 minutes (configurable to 5/15/30 minutes or manual).
 - **Full-text reading** when the publisher includes the text in the feed or allows extraction — the bot also tries Jina Reader and public Internet Archive snapshots; an honest summary with a link to the original when it cannot.
 - **Offline bookmarks** stored in Even Hub storage, with the article text.
@@ -71,47 +70,17 @@ GitHub Pages returns `Access-Control-Allow-Origin: *`, so the app can read the s
 
 The bot keeps a cached article archive (GitHub Actions cache) so it does not re-extract the same text every run, keeps 96 hours of editions, and caps volume per outlet. The result is auditable: every article has a link, source, time, and summary.
 
-## Custom feeds and FreshRSS
+## FreshRSS
 
-### Add feeds in the app
+Open **Settings → FreshRSS** and enter:
 
-Open **Settings → Custom feeds** and add one line per feed:
+- **Instance URL** — e.g. `https://rss.example.com`
+- **Username** — your FreshRSS username
+- **API password or token** — your FreshRSS API password (Preferences → API), or `username/token`
 
-```
-Name | https://example.com/feed.xml
-FreshRSS | https://rss.example.com/f.php?f=all&hours=48&...share-token...
-```
+Save. The app pulls subscriptions, category labels, and the latest 100 reading-list items directly from FreshRSS (Google Reader API). Feeds and categories are managed in FreshRSS; the app has no separate feed editor.
 
-You can also paste a JSON array:
-
-```json
-[
-  {
-    "name": "FreshRSS",
-    "short": "FRESHRSS",
-    "feed": "https://rss.example.com/f.php?f=all&hours=48&...share-token...",
-    "color": "#2D6A4F",
-    "kind": "Aggregator",
-    "tag": "Personal"
-  }
-]
-```
-
-The list is stored on the phone. Use the **Snapshot base** field in the same card to point the app at your own `latest.json` / `widget.json` host.
-
-### Aggregate with custom sources
-
-The aggregator accepts `--sources <file>` or the `FAROL_SOURCES` environment variable. The file can be JSON or lines in `Name | URL` format:
-
-```bash
-node aggregator/index.mjs --out dist --sources ./sources.json
-```
-
-Custom sources are merged into `latest.json` and `widget.json`; if a source name matches a built-in source, it overrides that entry.
-
-### FreshRSS
-
-Publish a FreshRSS **shared query** (bookmark a view and enable Share → RSS), then use the generated URL as the feed. The plain `f.php` URL without the share token returns the site favicon, not RSS.
+The widget is configurable per user through Even Hub local storage and calls a small widget backend that reads your FreshRSS instance. That backend is **not** a public service: fork users must host their own copy or remove the widget.
 
 ## Sources
 

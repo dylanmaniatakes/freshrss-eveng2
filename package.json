@@ -12,7 +12,7 @@
     "news": "node aggregator/index.mjs",
     "snapshot": "node scripts/snapshot.mjs",
     "check:bundle": "node scripts/pack.mjs --check",
-    "test": "node --test scripts/urls.test.mjs scripts/gestures.test.mjs scripts/home-window.test.mjs scripts/hud-math.test.mjs scripts/widget.test.mjs scripts/context-menu.test.mjs scripts/custom-feeds.test.mjs",
+    "test": "node --test scripts/urls.test.mjs scripts/gestures.test.mjs scripts/home-window.test.mjs scripts/hud-math.test.mjs scripts/widget.test.mjs scripts/context-menu.test.mjs",
     "pack": "npm run build && node scripts/pack.mjs"
   },
   "dependencies": {

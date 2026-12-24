@@ -3,15 +3,13 @@ import type {
   ArticleFull,
   ArticleMeta,
   CategoryId,
-  CustomFeed,
   LatestPayload,
-  LoadOrigin,
   SavedIndexEntry,
   Settings,
   SourceInfo,
   TabId,
 } from './types'
-import { FALLBACK_SOURCES, CATEGORY_META } from './data/meta'
+import { CATEGORY_META } from './data/meta'
 import {
   clearFarolCache,
   DEFAULT_SETTINGS,
@@ -24,9 +22,8 @@ import {
   saveBookmark,
   saveSettings,
 } from './lib/storage'
-import { fetchArticle, fetchLatestWithFallback } from './lib/api'
+import { fetchArticle } from './lib/api'
 import { GlassesUI, type GlassesSnapshot, type GlassesStatus } from './lib/glasses'
-import { fetchCustomPayload, loadCustomFeeds, saveCustomFeeds, type CustomPayload } from './lib/customFeeds'
 import { fetchFreshRss } from './lib/freshRss'
 import { generatedLabel } from './lib/time'
 import { resolveLanguage, setActiveLanguage, t } from './lib/i18n'
@@ -135,13 +132,9 @@ interface ReaderState {
 
 export default function App() {
   const bootStart = useRef(Date.now())
-  const [latest, setLatest] = useState<LatestPayload | null>(null)
-  const [origin, setOrigin] = useState<LoadOrigin>({ kind: 'none', at: 0 })
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
-  const [customFeeds, setCustomFeeds] = useState<CustomFeed[]>([])
-  const [customData, setCustomData] = useState<CustomPayload>({ sources: [], articles: [] })
   const [freshData, setFreshData] = useState<{ sources: SourceInfo[]; articles: ArticleMeta[] } | null>(null)
   const [saved, setSaved] = useState<SavedIndexEntry[]>([])
   const [tab, setTab] = useState<TabId>('agora')
@@ -161,13 +154,12 @@ export default function App() {
   const [splashLeaving, setSplashLeaving] = useState(false)
   const [restored, setRestored] = useState(false)
 
-  const latestRef = useRef<LatestPayload | null>(null)
   const settingsRef = useRef(settings)
   const savedRef = useRef(saved)
   const filterRef = useRef(sourceFilter)
   const feedRef = useRef<ArticleMeta[]>([])
-  const sourcesRef = useRef(FALLBACK_SOURCES)
-  const glassesSourcesRef = useRef(FALLBACK_SOURCES)
+  const sourcesRef = useRef<SourceInfo[]>([])
+  const glassesSourcesRef = useRef<SourceInfo[]>([])
   const refreshRef = useRef<(manual?: boolean) => Promise<void>>(async () => undefined)
   const toggleSaveRef = useRef<(article: ArticleMeta) => Promise<boolean>>(async () => false)
   const glassesRef = useRef<GlassesUI | null>(null)
@@ -181,11 +173,7 @@ export default function App() {
 
   const freshConfigured = Boolean(settings.freshRssUrl.trim() && settings.freshRssAuth.trim())
 
-  const sources = useMemo(() => {
-    if (freshConfigured && freshData?.sources.length) return freshData.sources
-    const base = latest?.sources?.length ? latest.sources : (customData.sources.length ? [] : FALLBACK_SOURCES)
-    return [...base, ...customData.sources]
-  }, [freshConfigured, freshData, latest, customData])
+  const sources = useMemo(() => freshData?.sources ?? [], [freshData])
 
   const sourceMap = useMemo(() => new Map(sources.map((source) => [source.id, source])), [sources])
 
@@ -194,21 +182,15 @@ export default function App() {
     return new Set(settings.enabledSources)
   }, [settings.enabledSources, sources])
 
-  const allArticles = useMemo(() => {
-    if (freshConfigured && freshData?.articles.length) return freshData.articles
-    const merged = [...customData.articles, ...(latest?.articles ?? [])]
-    return merged.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-  }, [freshConfigured, freshData, latest, customData])
+  const allArticles = useMemo(() => freshData?.articles ?? [], [freshData])
 
-  const displayLatest = useMemo(() => {
-    if (freshConfigured && freshData) {
-      return {
-        generatedAt: new Date().toISOString(), version: 3, locale: 'en', total: freshData.articles.length,
-        sources: freshData.sources, categories: [], health: [], articles: freshData.articles,
-      } satisfies LatestPayload
+  const displayLatest = useMemo<LatestPayload | null>(() => {
+    if (!freshData) return null
+    return {
+      generatedAt: new Date().toISOString(), version: 3, locale: 'en', total: freshData.articles.length,
+      sources: freshData.sources, categories: [], health: [], articles: freshData.articles,
     }
-    return latest ? { ...latest, sources, articles: allArticles, total: allArticles.length } : null
-  }, [freshConfigured, freshData, latest, sources, allArticles])
+  }, [freshData])
 
   const baseArticles = useMemo(() => {
     return allArticles.filter(
@@ -260,21 +242,6 @@ export default function App() {
     })
   }, [])
 
-  const changeCustomFeeds = useCallback((next: CustomFeed[]) => {
-    setCustomFeeds(next)
-    void saveCustomFeeds(next)
-  }, [])
-
-  useEffect(() => {
-    let alive = true
-    if (!customFeeds.length) {
-      setCustomData({ sources: [], articles: [] })
-      return
-    }
-    void fetchCustomPayload(customFeeds).then((data) => { if (alive) setCustomData(data) })
-    return () => { alive = false }
-  }, [customFeeds])
-
   useEffect(() => {
     let alive = true
     if (!freshConfigured) {
@@ -291,24 +258,14 @@ export default function App() {
     async (manual = false) => {
       if (manual) setRefreshing(true)
       try {
-        const before = latestRef.current
-        const result = await fetchLatestWithFallback(manual, settingsRef.current.dataBase)
-        latestRef.current = result.payload
-        setLatest(result.payload)
-        setOrigin(result.origin)
-        if (manual) {
-          if (result.origin.kind === 'none') {
-            showToast(t('Sem conexão. Mostrando o que já está salvo.'))
-          } else {
-            const diff = before ? result.payload.total - before.total : 0
-            showToast(
-              diff > 0
-                ? t(diff === 1 ? '{n} matéria nova na edição' : '{n} matérias novas na edição', { n: diff })
-                : t('Edição já está atualizada'),
-              diff > 0 ? 'accent' : 'default',
-            )
-          }
+        const cfg = settingsRef.current
+        if (!cfg.freshRssUrl.trim() || !cfg.freshRssAuth.trim()) {
+          if (manual) showToast(t('Configure o FreshRSS nos Ajustes'))
+          return
         }
+        const data = await fetchFreshRss({ url: cfg.freshRssUrl, user: cfg.freshRssUser, auth: cfg.freshRssAuth })
+        setFreshData(data)
+        if (manual) showToast(t('FreshRSS atualizado'), 'accent')
       } catch {
         if (manual) showToast(t('Não foi possível atualizar agora. Tente de novo.'))
       } finally {
@@ -331,7 +288,7 @@ export default function App() {
         showToast(t('Removido dos salvos'))
         return false
       }
-      const full = await fetchArticle(article, false, settingsRef.current.dataBase)
+      const full = await fetchArticle(article, false)
       const content = full?.content?.trim() || article.summary || ''
       const entry: SavedIndexEntry = { ...article, savedAt: Date.now() }
       await saveBookmark(entry, content)
@@ -367,7 +324,7 @@ export default function App() {
         const offlineCopy = await loadBookmark(meta.id)
         if (offlineCopy) {
           setReader({ meta, article: offlineCopy, loading: false })
-          void fetchArticle(meta, false, settingsRef.current.dataBase).then((full) => {
+          void fetchArticle(meta, false).then((full) => {
             if (full?.content) {
               setReader((current) =>
                 current && current.meta.id === meta.id ? { ...current, article: full, loading: false } : current,
@@ -377,7 +334,7 @@ export default function App() {
           return
         }
       }
-      const full = await fetchArticle(meta, false, settingsRef.current.dataBase)
+      const full = await fetchArticle(meta, false)
       setReader((current) => (current && current.meta.id === meta.id ? { meta, article: full, loading: false } : current))
     },
     [tab],
@@ -421,7 +378,7 @@ export default function App() {
     const current = reader
     if (!current) return
     setReader((prev) => (prev && prev.meta.id === current.meta.id ? { ...prev, retrying: true } : prev))
-    const full = await fetchArticle(current.meta, true, settingsRef.current.dataBase)
+    const full = await fetchArticle(current.meta, true)
     const previousLength = current.article?.content?.length ?? 0
     const improved = Boolean(full?.content && (full.full || full.content.length > previousLength + 150))
     setReader((prev) => {
@@ -438,7 +395,7 @@ export default function App() {
         showToast(t('Abra o app no Even Hub com os óculos G2 conectados.'))
         return
       }
-      const full = (await fetchArticle(meta, false, settingsRef.current.dataBase)) ?? { ...meta, content: meta.summary }
+      const full = (await fetchArticle(meta, false)) ?? { ...meta, content: meta.summary }
       await glassesRef.current.showArticle(full)
       showToast(t('No visor: matéria aberta'), 'accent')
     },
@@ -516,20 +473,14 @@ export default function App() {
         loadBookmarkIndex(),
         Promise.resolve(readRecent()),
       ])
-      const feeds = await loadCustomFeeds().catch(() => [])
-      const result = await fetchLatestWithFallback(false, loadedSettings.dataBase)
       if (!alive) return
       setSettings(loadedSettings)
       settingsRef.current = loadedSettings
       void kvSet('farol.freshrss.url', loadedSettings.freshRssUrl)
       void kvSet('farol.freshrss.user', loadedSettings.freshRssUser)
       void kvSet('farol.freshrss.auth', loadedSettings.freshRssAuth)
-      setCustomFeeds(feeds)
       setSaved(bookmarks)
       savedRef.current = bookmarks
-      setLatest(result.payload)
-      latestRef.current = result.payload
-      setOrigin(result.origin)
       setRecent(recentSearches)
       setLoading(false)
       const wait = Math.max(0, 900 - (Date.now() - bootStart.current))
@@ -560,7 +511,7 @@ export default function App() {
         setSourceFilter(id)
         if (id) setCategory('tudo')
       },
-      loadArticle: (meta, force) => fetchArticle(meta, force, settingsRef.current.dataBase),
+      loadArticle: (meta, force) => fetchArticle(meta, force),
       toggleSave: (meta) => toggleSaveRef.current(meta),
       refresh: async () => {
         await refreshRef.current(false)
@@ -594,7 +545,7 @@ export default function App() {
   }, [feed, sources, saved, sourceFilter, enabledSet])
 
   useEffect(() => {
-    if (restored || glassesStatus.state !== 'ready' || !latest) return
+    if (restored || glassesStatus.state !== 'ready' || !displayLatest) return
     setRestored(true)
     void (async () => {
       try {
@@ -619,7 +570,7 @@ export default function App() {
         /* sessão antiga inválida */
       }
     })()
-  }, [glassesStatus.state, latest, restored])
+  }, [glassesStatus.state, displayLatest, restored])
 
   /* idioma -------------------------------------------------------------- */
   useEffect(() => {
@@ -671,7 +622,7 @@ export default function App() {
   useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState !== 'visible') return
-      const at = Date.parse(latestRef.current?.generatedAt ?? '')
+      const at = Date.parse(displayLatest?.generatedAt ?? '')
       if (!Number.isFinite(at) || Date.now() - at > 5 * 60_000) void refresh(false)
     }
     document.addEventListener('visibilitychange', onVisible)
@@ -680,7 +631,7 @@ export default function App() {
       document.removeEventListener('visibilitychange', onVisible)
       window.removeEventListener('online', onVisible)
     }
-  }, [refresh])
+  }, [refresh, displayLatest])
 
   /* estado global para o host ------------------------------------------ */
   useEffect(() => {
@@ -726,7 +677,7 @@ export default function App() {
   const tickerArticles = useMemo(() => {
     const picked: ArticleMeta[] = []
     const seen = new Set<string>()
-    for (const article of latest?.articles ?? []) {
+    for (const article of displayLatest?.articles ?? []) {
       if (LOW_SIGNAL.test(article.title)) continue
       if (seen.has(article.sourceId)) continue
       seen.add(article.sourceId)
@@ -734,7 +685,7 @@ export default function App() {
       if (picked.length === 6) break
     }
     return picked
-  }, [latest])
+  }, [displayLatest])
   const currentCategory = category === 'tudo' ? null : CATEGORY_META[category]
 
   const readerSaved = reader ? savedIds.has(reader.meta.id) : false
@@ -750,7 +701,7 @@ export default function App() {
         savedCount={saved.length}
         onSaved={() => changeTab('salvos')}
         onSearch={() => changeTab('buscar')}
-        stale={origin.kind === 'cache'}
+        stale={false}
       />
 
       {tab === 'agora' && (
@@ -772,7 +723,7 @@ export default function App() {
       )}
 
       <main id="conteudo" className="content">
-        {origin.kind === 'cache' && tab === 'agora' && (
+        {false && tab === 'agora' && (
           <div className="offline-banner" role="status">
             <WifiOffIcon size={17} />
             <span>{t('Sem sinal agora. Esta é a última edição guardada no celular.')}</span>
@@ -782,9 +733,9 @@ export default function App() {
 
         {tab === 'agora' && (
           <>
-            {loading && !latest ? (
+            {loading && !displayLatest ? (
               <FeedSkeleton />
-            ) : latest && latest.total === 0 && allArticles.length === 0 ? (
+            ) : displayLatest && displayLatest.total === 0 && allArticles.length === 0 ? (
               <div className="empty">
                 <EmptyArt />
                 <h2>{t('O farol ainda não acendeu')}</h2>
@@ -896,8 +847,6 @@ export default function App() {
         {tab === 'ajustes' && (
           <SettingsView
             settings={settings}
-            customFeeds={customFeeds}
-            onCustomFeeds={changeCustomFeeds}
             onChange={updateSettings}
             glasses={glassesStatus}
             latest={displayLatest}

@@ -77,13 +77,6 @@ import type { LanguageSetting } from './lib/i18n'
 export type ThemeMode = 'system' | 'light' | 'dark'
 export type TabId = 'agora' | 'buscar' | 'salvos' | 'ajustes'
 
-export interface CustomFeed {
-  id?: string
-  name: string
-  short?: string
-  url: string
-}
-
 export interface Settings {
   language: LanguageSetting
   theme: ThemeMode
@@ -95,7 +88,6 @@ export interface Settings {
   freshRssUrl: string
   freshRssUser: string
   freshRssAuth: string
-  dataBase?: string
 }
 
 export interface LoadOrigin {

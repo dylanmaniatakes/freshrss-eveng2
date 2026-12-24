@@ -63,10 +63,9 @@ Phone screenshots are 1170×2532 (iPhone/Android 3×); display screenshots are 5
 ## 6. Release notes
 
 ```
-1.3.0 — Custom feeds and configurable endpoint
+1.3.0 — FreshRSS connection
 
-• Add custom RSS/FreshRSS feeds in Settings (Name | URL or JSON list).
-• Add a configurable snapshot base so the app can use your own latest.json and widget.json host.
+• Connect Settings directly to a FreshRSS instance; feeds and categories come from FreshRSS.
 • Default interface language is now English; Portuguese remains available in Settings and the glasses menu.
 • Widget manifest now points at the fork's GitHub Pages endpoint.
 

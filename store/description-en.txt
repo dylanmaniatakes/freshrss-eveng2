@@ -1,6 +1,6 @@
-Farol Custom turns public RSS feeds — and any custom feeds you add, including a FreshRSS shared query — into one editorial edition built for your phone and your Even Realities G2 glasses.
+Farol Custom connects directly to your FreshRSS instance and turns your feeds, categories, and latest articles into one editorial edition built for your phone and your Even Realities G2 glasses.
 
-Add your own sources in Settings, point the app at your own snapshot host, and read on the glasses with a high-contrast text interface: a focused headline card, source filters, saved articles, and a Dashboard widget with the latest headlines.
+Connect your FreshRSS instance in Settings and read on the glasses with a high-contrast text interface: a focused headline card, source filters, saved articles, and a Dashboard widget with the latest headlines.
 
 The phone app brings an editorial type-led interface, generative cover art, voice or keyboard search, and a comfortable reader. The glasses show four headlines per screen, line-accurate pagination, and a two-tap action menu to refresh, filter by source, save, or exit.
 

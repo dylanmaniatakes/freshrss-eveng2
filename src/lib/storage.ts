@@ -135,7 +135,6 @@ export const DEFAULT_SETTINGS: Settings = {
   freshRssUrl: '',
   freshRssUser: '',
   freshRssAuth: '',
-  dataBase: '',
 }
 
 export async function loadSettings(): Promise<Settings> {
@@ -151,7 +150,6 @@ export async function loadSettings(): Promise<Settings> {
           ? parsed.language
           : DEFAULT_SETTINGS.language,
       enabledSources: Array.isArray(parsed.enabledSources) ? parsed.enabledSources : null,
-      dataBase: typeof parsed.dataBase === 'string' ? parsed.dataBase.replace(/\/$/, '') : '',
       freshRssUrl: typeof parsed.freshRssUrl === 'string' ? parsed.freshRssUrl.trim() : '',
       freshRssUser: typeof parsed.freshRssUser === 'string' ? parsed.freshRssUser.trim() : '',
       freshRssAuth: typeof parsed.freshRssAuth === 'string' ? parsed.freshRssAuth.trim() : '',
