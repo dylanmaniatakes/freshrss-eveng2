@@ -55,4 +55,5 @@ Changes to this policy will be published on this page and in the project reposit
 
 - Issues: <https://github.com/dylanmaniatakes/freshrss-eveng2/issues>
 - Repository: <https://github.com/dylanmaniatakes/freshrss-eveng2>
-- Email: <dylan@tngg.cc>
+- Public policy page: <https://dylanmaniatakes.github.io/freshrss-eveng2/privacy.html>
+- Email: <contact@technogizguy.com>

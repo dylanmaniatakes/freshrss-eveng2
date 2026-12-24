@@ -989,7 +989,7 @@ a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 <h2>Third-party content</h2>
 <p>News belongs to the publishers that published it. freshrss-eveng2 organizes the feeds you configured and always credits the source and original link. To request removal of content, open an issue in the project repository.</p>
 <h2>Contact</h2>
-<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a> · <a href="mailto:dylan@tngg.cc">dylan@tngg.cc</a>.</p>
+<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a> · <a href="mailto:contact@technogizguy.com">contact@technogizguy.com</a>.</p>
 <p><small>Last updated: ${new Date().toLocaleDateString('en-US', { timeZone: 'America/Sao_Paulo' })} · FreshRSS 1.3.0</small></p>
 </main></body></html>`,
   )

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Privacy Policy — freshrss-eveng2</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0c0c0b; color: #f2efe8; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: 44px; line-height: 1.05; letter-spacing: -0.03em; margin: 24px 0 8px; }
+  h2 { font-size: 20px; margin: 34px 0 8px; }
+  p, li { color: #b9b4a7; }
+  a { color: #fef991; }
+  small { color: #7d786c; }
+  strong { color: #f2efe8; }
+  .k { display: inline-block; padding: 4px 10px; border: 1px solid #fef991; color: #fef991; border-radius: 999px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<main>
+  <span class="k">freshrss-eveng2 · privacy</span>
+  <h1>Privacy,<br />without the fine print.</h1>
+  <p><strong>Last updated:</strong> December 24, 2026 · version 1.3.0</p>
+  <p>freshrss-eveng2 is a news reader for the phone and the <strong>Even Realities G2</strong> glasses. This policy explains what data the app uses.</p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li><strong>No account.</strong> The app does not ask for an email, phone number, or account with us.</li>
+    <li><strong>No tracking.</strong> No analytics, pixels, advertising, or usage profiles.</li>
+    <li><strong>Your FreshRSS settings stay on your device</strong>, in Even Hub local storage.</li>
+    <li>The app talks to the FreshRSS server <strong>you configure</strong>, and to <code>https://g2rss.tngg.cc</code> for the Dashboard widget and full-article extraction.</li>
+  </ul>
+
+  <h2>What the app sends and where</h2>
+  <p>When you configure <strong>Settings → FreshRSS</strong>, the app stores your FreshRSS instance URL, username, and API password/token on your device. It sends those credentials only to your FreshRSS instance to read your subscriptions, labels, and reading-list items through the Google Reader API.</p>
+  <p>The app also makes requests to <code>https://g2rss.tngg.cc</code>:</p>
+  <ul>
+    <li><code>GET /widget?...</code> — the Dashboard widget sends your FreshRSS URL, username, and token to the widget server so it can fetch your headlines. The server does not store them.</li>
+    <li><code>GET /article?url=...</code> — when you open an article, the article extractor fetches the public page and returns readable text. Only the article URL is sent.</li>
+    <li><code>GET /data/...</code> — optional static fallback data served by the same host.</li>
+  </ul>
+  <p>If you run your own widget server, those requests go to your host instead. No information about you (identifier, location, history, audio) is sent to us.</p>
+  <p>When you tap <strong>Original</strong> or an outlet link, the app opens the publisher's site. That site's privacy policy and cookies apply; freshrss-eveng2 does not control it.</p>
+
+  <h2>What is stored on your device</h2>
+  <p>In Even Hub local storage (or browser <code>localStorage</code> in development mode):</p>
+  <ul>
+    <li>FreshRSS URL, username, and API password/token — also exposed as widget config so the widget can use them;</li>
+    <li>bookmarks, settings (theme, refresh interval, text size, active sources, tips), and cached article text;</li>
+    <li>the last article/page shown on the glasses, to resume reading.</li>
+  </ul>
+  <p>This data stays on the device except for the requests described above. Removing the app may delete this storage. There is no cloud backup.</p>
+
+  <h2>Voice search</h2>
+  <p>The microphone button uses the WebView's speech recognition API <strong>when available</strong>. In that case audio is processed by the system/browser service under that platform's policy; freshrss-eveng2 does not record or send audio to its own servers. When the API is unavailable, the app does not open the microphone and guides you to phone keyboard dictation. Search runs locally on text already loaded on the device.</p>
+
+  <h2>Third-party content</h2>
+  <p>News headlines, summaries, and articles belong to the outlets that published them. The app organizes feeds you configured, credits the source, and links to the original. Correction or removal requests can be filed at <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a>.</p>
+
+  <h2>Children</h2>
+  <p>The app is not directed at children. Its content is supplied by the FreshRSS feeds you configure.</p>
+
+  <h2>Changes</h2>
+  <p>Changes to this policy will be published on this page and in the project repository. The date at the top indicates the last revision.</p>
+
+  <h2>Contact</h2>
+  <ul>
+    <li>Email: <a href="mailto:contact@technogizguy.com">contact@technogizguy.com</a></li>
+    <li>Issues: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a></li>
+    <li>Repository: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2">github.com/dylanmaniatakes/freshrss-eveng2</a></li>
+  </ul>
+  <p><small>© 2026 freshrss-eveng2. Not affiliated with the upstream FreshRSS project.</small></p>
+</main>
+</body>
+</html>

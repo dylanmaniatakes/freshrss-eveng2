@@ -14,7 +14,7 @@ Uploaded builds stay **Private** and can only be opened from the phone app's dev
 ## 1. Personal Information
 
 - **Developer / publisher:** Dylan Maniatakes
-- **Contact email:** dylan@tngg.cc  ← confirm this is the address you want public on the listing
+- **Contact email:** contact@technogizguy.com
 - **Website / support:** https://github.com/dylanmaniatakes/freshrss-eveng2
 - **Does the app collect personal information?** **No.** No account, analytics, ads, or tracking. FreshRSS URL/username/API token and bookmarks/settings stay in Even Hub local storage on the device. The token is sent only to the FreshRSS server you configure, and (when the widget is used) to the widget host to fetch your headlines.
 
@@ -55,7 +55,7 @@ Reason: fetches the FreshRSS instance entered by the user (`https://rss.tngg.cc`
 
 ## 7. Privacy and terms
 
-- **Privacy policy URL:** https://g2rss.tngg.cc/privacy.html
+- **Privacy policy URL:** https://dylanmaniatakes.github.io/freshrss-eveng2/privacy.html
 - Source: `PRIVACY.md`
 - **Terms:** no separate terms; content belongs to the original publishers and the app links to them. Support/issues: https://github.com/dylanmaniatakes/freshrss-eveng2/issues
 - Policy covers the `network` permission and the backend domain `g2rss.tngg.cc`.
