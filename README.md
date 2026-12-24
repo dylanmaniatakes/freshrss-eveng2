@@ -80,7 +80,7 @@ Open **Settings → FreshRSS** and enter:
 
 Save. The app pulls subscriptions, category labels, and the latest 100 reading-list items directly from FreshRSS (Google Reader API). Feeds and categories are managed in FreshRSS; the app has no separate feed editor.
 
-The widget is configurable per user through Even Hub local storage and calls a small widget backend that reads your FreshRSS instance. That backend is **not** a public service: fork users must host their own copy or remove the widget.
+The widget cannot read the app's runtime data: Even Hub widgets are fetched by the native Even App, not the plugin WebView, so they need their own HTTPS endpoint that returns the widget JSON. The app stores the FreshRSS settings it needs as widget config, and this fork uses `https://farol.tngg.cc/widget` as its endpoint. Fork users must host their own copy of the small server in `widget-server/` (and change `public/widget/manifest.json` to their URL) or remove the widget. Nothing is hosted as a public service.
 
 ## Sources
 
