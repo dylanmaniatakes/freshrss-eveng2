@@ -144,7 +144,7 @@ export default function App() {
   const dismissToast = useCallback(() => setToast(null), [])
 
   const sources = useMemo(() => {
-    const base = latest?.sources?.length ? latest.sources : FALLBACK_SOURCES
+    const base = latest?.sources?.length ? latest.sources : (customData.sources.length ? [] : FALLBACK_SOURCES)
     return [...base, ...customData.sources]
   }, [latest, customData])
 
