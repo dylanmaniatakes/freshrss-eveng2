@@ -91,6 +91,7 @@ export interface Settings {
   fontScale: number
   enabledSources: string[] | null
   showTips: boolean
+  mixSources: boolean
   dataBase?: string
 }
 

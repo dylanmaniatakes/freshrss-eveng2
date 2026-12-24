@@ -449,6 +449,8 @@ const EN: Record<string, string> = {
   'Últimas notícias': 'Latest news',
 
   'Feeds personalizados': 'Custom feeds',
+  'Misturar fontes': 'Mix sources',
+  'Evita notícias seguidas do mesmo veículo': 'Avoid consecutive stories from the same outlet',
   'FreshRSS ou RSS': 'FreshRSS or RSS',
   'Base do snapshot': 'Snapshot base',
   'Onde o app busca latest.json e widget.json. Deixe vazio para o padrão.': 'Where the app fetches latest.json and widget.json. Leave empty for the default.',

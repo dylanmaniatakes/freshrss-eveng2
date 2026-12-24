@@ -23,6 +23,7 @@ The plugin is a web app (Vite + React + TypeScript) that runs inside the Even Hu
 
 ## Features
 
+- **Mix sources** toggle: interleaves stories from different outlets so the same source does not appear back-to-back.
 - **Custom feeds** in Settings: add `Name | URL` lines or a JSON list, stored on the phone. Supports FreshRSS shared-query URLs and any RSS/Atom feed.
 - **Configurable snapshot endpoint**: point the app at your own `latest.json` / `widget.json` host.
 - **23 built-in news sources** in one place, with editorial diversity on the home screen (at most 2 headlines per outlet).

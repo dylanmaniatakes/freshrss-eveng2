@@ -173,6 +173,21 @@ export function SettingsView({
 
         <div className="setting-row">
           <div>
+            <span className="setting-row__label">{t('Misturar fontes')}</span>
+            <span className="setting-row__desc">{t('Evita notícias seguidas do mesmo veículo')}</span>
+          </div>
+          <button
+            className={`switch ${settings.mixSources ? 'is-on' : ''}`}
+            role="switch"
+            aria-checked={settings.mixSources}
+            onClick={() => onChange({ mixSources: !settings.mixSources })}
+          >
+            <span />
+          </button>
+        </div>
+
+        <div className="setting-row">
+          <div>
             <span className="setting-row__label">{t('Dicas de uso')}</span>
             <span className="setting-row__desc">{t('Atalhos para os gestos dos óculos')}</span>
           </div>

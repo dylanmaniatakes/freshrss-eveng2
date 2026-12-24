@@ -131,6 +131,7 @@ export const DEFAULT_SETTINGS: Settings = {
   fontScale: 1,
   enabledSources: null,
   showTips: true,
+  mixSources: true,
   dataBase: '',
 }
 

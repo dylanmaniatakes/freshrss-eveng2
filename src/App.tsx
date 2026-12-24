@@ -60,6 +60,29 @@ function readRecent(): string[] {
   }
 }
 
+function interleaveBySource(articles: ArticleMeta[]): ArticleMeta[] {
+  const buckets = new Map<string, ArticleMeta[]>()
+  for (const article of articles) {
+    const bucket = buckets.get(article.sourceId)
+    if (bucket) bucket.push(article)
+    else buckets.set(article.sourceId, [article])
+  }
+  const out: ArticleMeta[] = []
+  let index = 0
+  let added = true
+  while (added) {
+    added = false
+    for (const bucket of buckets.values()) {
+      if (index < bucket.length) {
+        out.push(bucket[index])
+        added = true
+      }
+    }
+    index += 1
+  }
+  return out
+}
+
 const HERO_CATEGORIES = new Set(['politica', 'economia', 'mundo', 'justica', 'cidades', 'ciencia', 'saude'])
 const LOW_SIGNAL = /(lotof[aá]cil|quina|mega-sena|lotomania|sorteio|resultado do|hor[oó]scopo|bbb|celebridade|fofoca)/i
 const HARD_NEWS = /(elei[çc][ãa]o|elei[çc][õo]es|governo|congresso|senado|c[âa]mara|stf|supremo|economia|d[óo]lar|juros|infla[çc][ãa]o|guerra|acordo|presidente|lula|bolsonaro|pol[íi]cia|crime|julgamento|pris[ãa]o|morte|acidente|greve|reforma|tarifa|ibovespa|ministro|deputado|senador|justi[çc]a|ataque|bomba|terremoto|cat[áa]strofe)/i
@@ -175,10 +198,10 @@ export default function App() {
     return counts
   }, [baseArticles])
 
-  const feed = useMemo(
-    () => (category === 'tudo' ? baseArticles : baseArticles.filter((article) => article.category === category)),
-    [baseArticles, category],
-  )
+  const feed = useMemo(() => {
+    const filtered = category === 'tudo' ? baseArticles : baseArticles.filter((article) => article.category === category)
+    return settings.mixSources ? interleaveBySource(filtered) : filtered
+  }, [baseArticles, category, settings.mixSources])
 
   const savedIds = useMemo(() => new Set(saved.map((entry) => entry.id)), [saved])
   const online = sources.filter((source) => source.ok).length
