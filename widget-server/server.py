@@ -115,6 +115,33 @@ def widget_for(url, user, auth):
     }
 
 
+def extract_article(url):
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in ('http', 'https'):
+        raise ValueError('Invalid URL')
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml',
+    })
+    with urllib.request.urlopen(req, timeout=15) as r:
+        raw = r.read().decode(r.headers.get_content_charset() or 'utf-8', 'replace')
+    raw = re.sub(r'<(script|style|noscript|svg)[\s\S]*?</\1>', ' ', raw, flags=re.I)
+    article = re.search(r'<article\b[\s\S]*?</article>', raw, flags=re.I)
+    chunk = article.group(0) if article else raw
+    paragraphs = []
+    for match in re.finditer(r'<p\b[^>]*>([\s\S]*?)</p>', chunk, flags=re.I):
+        text = html.unescape(re.sub(r'<[^>]+>', ' ', match.group(1)))
+        text = re.sub(r'\s+', ' ', text).strip()
+        if len(text) >= 35:
+            paragraphs.append(text)
+    content = '\n\n'.join(paragraphs)
+    if len(content) < 200:
+        content = html.unescape(re.sub(r'<[^>]+>', '\n', chunk))
+        content = re.sub(r'\n\s*\n+', '\n\n', content)
+        content = re.sub(r'[ \t]+', ' ', content).strip()
+    return content[:12000]
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
@@ -132,6 +159,24 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == '/article':
+            params = urllib.parse.parse_qs(parsed.query)
+            try:
+                content = extract_article(params.get('url', [''])[0])
+                body = json.dumps({'content': content, 'full': len(content) > 450}, ensure_ascii=False).encode('utf-8')
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception as exc:
+                body = json.dumps({'error': str(exc)[:160]}).encode('utf-8')
+                self.send_response(502)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            return
         if parsed.path == '/widget':
             params = urllib.parse.parse_qs(parsed.query)
             try:
