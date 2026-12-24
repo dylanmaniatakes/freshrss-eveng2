@@ -10,6 +10,7 @@ export const LIBRARY_URL_LITERALS = [
   { pattern: /^http:\/\/www\.w3\.org\//, why: 'namespace XML/SVG/MathML (React DOM)' },
   { pattern: /^https:\/\/\$\{/, why: 'fragmento de template dinâmico (URL montada em execução)' },
   { pattern: /^https:\/\/(seu-host|rss\.exemplo\.com)\//, why: 'placeholder de configuração exibido no campo de ajustes' },
+  { pattern: /^https:\/\/github\.com\/dylanmaniatakes\/farol-noticias-custom/, why: 'link do repositório exibido na tela de ajustes' },
 ];
 
 const SCANNED = new Set([
