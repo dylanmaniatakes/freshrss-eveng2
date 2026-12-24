@@ -60,12 +60,22 @@ function readRecent(): string[] {
   }
 }
 
+function mixKey(article: ArticleMeta): string {
+  if (!article.sourceId.startsWith('custom-')) return article.sourceId
+  try {
+    return `${article.sourceId}|${new URL(article.url).hostname.replace(/^www\./i, '')}`
+  } catch {
+    return article.sourceId
+  }
+}
+
 function interleaveBySource(articles: ArticleMeta[]): ArticleMeta[] {
   const buckets = new Map<string, ArticleMeta[]>()
   for (const article of articles) {
-    const bucket = buckets.get(article.sourceId)
+    const key = mixKey(article)
+    const bucket = buckets.get(key)
     if (bucket) bucket.push(article)
-    else buckets.set(article.sourceId, [article])
+    else buckets.set(key, [article])
   }
   const out: ArticleMeta[] = []
   let index = 0
