@@ -25,7 +25,7 @@ import {
 } from './lib/storage'
 import { fetchArticle, fetchLatestWithFallback } from './lib/api'
 import { GlassesUI, type GlassesSnapshot, type GlassesStatus } from './lib/glasses'
-import { loadCustomFeeds, saveCustomFeeds } from './lib/customFeeds'
+import { fetchCustomPayload, loadCustomFeeds, saveCustomFeeds, type CustomPayload } from './lib/customFeeds'
 import { generatedLabel } from './lib/time'
 import { resolveLanguage, setActiveLanguage, t } from './lib/i18n'
 import { Header } from './components/Header'
@@ -106,6 +106,7 @@ export default function App() {
   const [refreshing, setRefreshing] = useState(false)
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
   const [customFeeds, setCustomFeeds] = useState<CustomFeed[]>([])
+  const [customData, setCustomData] = useState<CustomPayload>({ sources: [], articles: [] })
   const [saved, setSaved] = useState<SavedIndexEntry[]>([])
   const [tab, setTab] = useState<TabId>('agora')
   const [category, setCategory] = useState<CategoryId | 'tudo'>('tudo')
@@ -143,9 +144,9 @@ export default function App() {
   const dismissToast = useCallback(() => setToast(null), [])
 
   const sources = useMemo(() => {
-    const list = latest?.sources?.length ? latest.sources : FALLBACK_SOURCES
-    return list
-  }, [latest])
+    const base = latest?.sources?.length ? latest.sources : FALLBACK_SOURCES
+    return [...base, ...customData.sources]
+  }, [latest, customData])
 
   const sourceMap = useMemo(() => new Map(sources.map((source) => [source.id, source])), [sources])
 
@@ -154,12 +155,16 @@ export default function App() {
     return new Set(settings.enabledSources)
   }, [settings.enabledSources, sources])
 
+  const allArticles = useMemo(() => {
+    const merged = [...customData.articles, ...(latest?.articles ?? [])]
+    return merged.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+  }, [latest, customData])
+
   const baseArticles = useMemo(() => {
-    const articles = latest?.articles ?? []
-    return articles.filter(
+    return allArticles.filter(
       (article) => enabledSet.has(article.sourceId) && (!sourceFilter || article.sourceId === sourceFilter),
     )
-  }, [latest, enabledSet, sourceFilter])
+  }, [allArticles, enabledSet, sourceFilter])
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<CategoryId | 'tudo', number>()
@@ -206,6 +211,16 @@ export default function App() {
     setCustomFeeds(next)
     void saveCustomFeeds(next)
   }, [])
+
+  useEffect(() => {
+    let alive = true
+    if (!customFeeds.length) {
+      setCustomData({ sources: [], articles: [] })
+      return
+    }
+    void fetchCustomPayload(customFeeds).then((data) => { if (alive) setCustomData(data) })
+    return () => { alive = false }
+  }, [customFeeds])
 
   const refresh = useCallback(
     async (manual = false) => {
@@ -546,9 +561,7 @@ export default function App() {
     if (meta) {
       meta.setAttribute(
         'content',
-        lang === 'pt'
-          ? 'Farol Custom — as notícias do Brasil no celular e nos óculos Even Realities G2.'
-          : 'Farol Custom — Brazil’s news on your phone and Even Realities G2 glasses.',
+        'Farol Custom — custom RSS news on your phone and Even Realities G2 glasses.',
       )
     }
     void glassesRef.current?.setLanguage()
@@ -703,7 +716,7 @@ export default function App() {
           <>
             {loading && !latest ? (
               <FeedSkeleton />
-            ) : latest && latest.total === 0 ? (
+            ) : latest && latest.total === 0 && allArticles.length === 0 ? (
               <div className="empty">
                 <EmptyArt />
                 <h2>{t('O farol ainda não acendeu')}</h2>
@@ -819,7 +832,7 @@ export default function App() {
             onCustomFeeds={changeCustomFeeds}
             onChange={updateSettings}
             glasses={glassesStatus}
-            latest={latest}
+            latest={latest ? { ...latest, sources, articles: allArticles, total: allArticles.length } : null}
             previewArticles={feed}
             previewTotal={feed.length}
             saved={saved}
@@ -835,7 +848,7 @@ export default function App() {
               await refresh(true)
             }}
             onSendTop={() => {
-              const top = feed[0] ?? latest?.articles[0]
+              const top = feed[0] ?? allArticles[0]
               if (top) void sendToGlasses(top)
               else showToast(t('Ainda não há manchete para enviar.'))
             }}

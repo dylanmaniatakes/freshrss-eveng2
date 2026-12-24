@@ -25,7 +25,7 @@ The plugin is a web app (Vite + React + TypeScript) that runs inside the Even Hu
 
 - **Custom feeds** in Settings: add `Name | URL` lines or a JSON list, stored on the phone. Supports FreshRSS shared-query URLs and any RSS/Atom feed.
 - **Configurable snapshot endpoint**: point the app at your own `latest.json` / `widget.json` host.
-- **23 built-in Brazilian sources** in one place, with editorial diversity on the home screen (at most 2 headlines per outlet).
+- **23 built-in news sources** in one place, with editorial diversity on the home screen (at most 2 headlines per outlet).
 - **Always-fresh edition**: GitHub Actions bot every 15 minutes; the app checks for updates every 15 minutes (configurable to 5/15/30 minutes or manual).
 - **Full-text reading** when the publisher includes the text in the feed or allows extraction — the bot also tries Jina Reader and public Internet Archive snapshots; an honest summary with a link to the original when it cannot.
 - **Offline bookmarks** stored in Even Hub storage, with the article text.
@@ -60,7 +60,7 @@ The manual choice is in **Settings → Language** (Auto, English, Português), a
                                      └─────────────────────────────────────┘
 ```
 
-The WebView of an Even Hub app is a real browser: CORS applies, and most Brazilian feeds do not send `Access-Control-Allow-Origin`. That is why the data is not fetched directly from the phone: a GitHub Actions workflow reads the feeds, extracts article text, normalizes everything, and publishes:
+The WebView of an Even Hub app is a real browser: CORS applies, and most built-in feeds do not send `Access-Control-Allow-Origin`. That is why the data is not fetched directly from the phone: a GitHub Actions workflow reads the feeds, extracts article text, normalizes everything, and publishes:
 
 - `data/latest.json` — headlines and metadata (lightweight, polled frequently);
 - `data/widget.json` — pre-cut Dashboard widget text (headlines already fitted to the display);

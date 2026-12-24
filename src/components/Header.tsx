@@ -30,7 +30,7 @@ export function Header({ updatedAt, online, totalSources, savedCount, onSaved, o
         </span>
         <div className="topbar__word">
           <span className="wordmark">Farol Custom</span>
-          <span className="topbar__sub">{t('notícias do Brasil')}</span>
+          <span className="topbar__sub">{t('seu feed de notícias')}</span>
         </div>
       </div>
 

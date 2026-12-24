@@ -50,8 +50,9 @@ export function t(template: string, vars?: Vars): string {
 
 const EN: Record<string, string> = {
   /* navegação e marca */
-  'notícias do Brasil': 'Brazil news',
-  'Notícias além do óbvio.': "Brazil's news, beyond the headlines",
+  'notícias do Brasil': 'custom RSS news',
+  'seu feed de notícias': 'custom RSS news',
+  'Notícias além do óbvio.': 'News beyond the obvious.',
   'Pular para o conteúdo': 'Skip to content',
   'Agora': 'Now',
   'Buscar': 'Search',
@@ -237,7 +238,7 @@ const EN: Record<string, string> = {
   'buscas recentes': 'recent searches',
   'limpar': 'clear',
   'A busca roda na edição carregada no seu celular — {n} matérias das principais fontes do Brasil. Sem enviar sua pesquisa para ninguém.':
-    'Search runs on the edition loaded on your phone — {n} stories from Brazil’s main outlets. Your query is never sent to anyone.',
+    'Search runs on the edition loaded on your phone — {n} stories from your feeds and sources. Your query is never sent to anyone.',
   '“{term}”': '“{term}”',
   'Nada encontrado': 'Nothing found',
   'Tente uma palavra mais curta, o nome do veículo ou outro tema.': 'Try a shorter word, the outlet name, or another topic.',
@@ -287,7 +288,7 @@ const EN: Record<string, string> = {
   'Automático': 'Automatic',
   'Detectado: Português': 'Detected: Portuguese',
   'Detectado: English': 'Detected: English',
-  'Interface do app. As notícias continuam em português.': 'App interface. The news stays in Portuguese.',
+  'Interface do app. As notícias continuam em português.': 'App interface. News items stay in their original language.',
   'Português': 'Português',
   'English': 'English',
   'Sistema': 'System',
