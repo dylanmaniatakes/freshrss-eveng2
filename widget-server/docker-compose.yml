@@ -1,0 +1,8 @@
+services:
+  g2rss-widget:
+    build: .
+    container_name: g2rss-widget
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./data:/srv/farol-data:ro

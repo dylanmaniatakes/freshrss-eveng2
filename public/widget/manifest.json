@@ -29,10 +29,10 @@
   },
   "data": {
     "interval": 900,
-    "endpoint": "https://farol.tngg.cc/widget",
+    "endpoint": "https://g2rss.tngg.cc/widget",
     "request": {
       "method": "GET",
-      "url": "https://farol.tngg.cc/widget",
+      "url": "https://g2rss.tngg.cc/widget",
       "query": {
         "url": {
           "from": "config.url"

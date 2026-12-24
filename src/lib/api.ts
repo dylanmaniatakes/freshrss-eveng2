@@ -2,8 +2,8 @@ import type { ArticleFull, ArticleMeta, LatestPayload, LoadOrigin } from '../typ
 import { loadLatestCache, readCachedArticle, saveLatestCache, cacheArticle } from './storage'
 import { t } from './i18n'
 
-const DEFAULT_BASE = 'https://farol.tngg.cc/data'
-const SITE_BASE = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/$/, '').replace(/\/data$/, '') || 'https://farol.tngg.cc'
+const DEFAULT_BASE = 'https://g2rss.tngg.cc/data'
+const SITE_BASE = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/$/, '').replace(/\/data$/, '') || 'https://g2rss.tngg.cc'
 const REMOTE_BASE = (import.meta.env.VITE_DATA_BASE as string | undefined)?.replace(/\/$/, '') || DEFAULT_BASE
 const LOCAL_BASE = new URL('./data', document.baseURI).href.replace(/\/$/, '')
 
@@ -149,7 +149,7 @@ export async function fetchArticle(meta: ArticleMeta, force = false, customBase?
     }
   }
 
-  // FreshRSS articles: extract full text through the farol.tngg.cc article endpoint.
+  // FreshRSS articles: extract full text through the g2rss.tngg.cc article endpoint.
   try {
     const res = await fetchJson<{ content?: string; full?: boolean }>(
       `${SITE_BASE}/article?url=${encodeURIComponent(meta.url)}`,

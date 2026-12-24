@@ -41,7 +41,7 @@ if (checkOnly) {
   process.exit(0);
 }
 
-const output = join(root, `alemdospontos-${manifest.version}.ehpk`);
+const output = join(root, `freshrss-${manifest.version}.ehpk`);
 const cli = join(root, 'node_modules', '.bin', process.platform === 'win32' ? 'evenhub.cmd' : 'evenhub');
 if (!existsSync(cli)) throw new Error('evenhub não encontrado em node_modules/.bin.');
 const packed = spawnSync(

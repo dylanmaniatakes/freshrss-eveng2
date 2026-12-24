@@ -12,7 +12,7 @@
       "desc": "Fetches your FreshRSS feeds and settings.",
       "whitelist": [
         "https://dylanmaniatakes.github.io",
-        "https://farol.tngg.cc",
+        "https://g2rss.tngg.cc",
         "https://rss.tngg.cc"
       ]
     }
