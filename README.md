@@ -1,4 +1,4 @@
-# FreshRSS
+# freshrss-eveng2
 
 > **News beyond the obvious.**
 >
@@ -6,7 +6,7 @@
 >
 > **Repository and data:** `freshrss-eveng2`.
 
-![FreshRSS on phone](store/screenshots/home-light.png)
+![freshrss-eveng2 on phone](store/screenshots/home-light.png)
 
 <p align="center">
   <img src="store/screenshots/glasses-home.png" width="576" alt="News list on the G2 display" />
@@ -15,7 +15,7 @@
 
 ## What it is
 
-FreshRSS connects directly to your FreshRSS instance and turns its feeds, categories, and latest articles into one editorial edition for your phone and Even Realities G2 glasses.
+freshrss-eveng2 connects directly to your FreshRSS instance and turns its feeds, categories, and latest articles into one editorial edition for your phone and Even Realities G2 glasses.
 
 On the phone, the app has its own editorial interface (paper, ink, and Even yellow) for browsing, filtering by category and source, searching by voice or keyboard, reading full articles, and saving what matters. On the glasses, a high-contrast text interface designed for 576 × 288, with four headlines per screen, line-by-line pagination, and a gesture-driven action menu.
 
@@ -117,7 +117,7 @@ The small server code is in `widget-server/server.py`; the Dockerfile and `docke
 | 1 tap | open the article | open actions | choose action |
 | 2 taps | open the menu | open actions | go back |
 
-In the menu: **▶ Refresh news**, **▷ Filter by source**, **★ Saved articles**, **◈ How to use**, and **× Exit FreshRSS**. The footer shows the current page, a progress bar, and a gesture hint.
+In the menu: **▶ Refresh news**, **▷ Filter by source**, **★ Saved articles**, **◈ How to use**, and **× Exit freshrss-eveng2**. The footer shows the current page, a progress bar, and a gesture hint.
 
 ## Running locally
 
