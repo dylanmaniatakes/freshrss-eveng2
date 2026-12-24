@@ -1,9 +1,9 @@
-1.3.0 — Custom feeds and configurable endpoint
+1.3.0 — FreshRSS connection
 
-• Add custom RSS/FreshRSS feeds in Settings (Name | URL or JSON list).
-• Add a configurable snapshot base so the app can use your own latest.json and widget.json host.
-• Default interface language is now English; Portuguese remains available in Settings and the glasses menu.
-• Widget manifest now points at the fork's GitHub Pages endpoint.
+• Connect Settings directly to your FreshRSS instance; feeds, categories, and articles come from FreshRSS.
+• Full article text extraction for opened stories.
+• English-default interface with Portuguese still available.
+• Per-user Dashboard widget config; widget/article host is configurable for self-hosting.
 
 1.2.0 — Dashboard widget and long-press menu
 

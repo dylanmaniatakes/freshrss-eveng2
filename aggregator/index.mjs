@@ -958,7 +958,7 @@ async function main() {
 main{max-width:620px;padding:40px} .k{display:inline-block;padding:4px 10px;border:1px solid #fef991;color:#fef991;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 h1{font-size:54px;line-height:.95;letter-spacing:-.04em;margin:24px 0 8px;font-weight:700} p{color:#b7b3a8}
 code{background:#1a1a18;padding:3px 6px;border-radius:6px;color:#fef991} a{color:#fef991}
-</style></head><body><main><span class="k">farol custom · open data</span><h1>News from your feeds,<br>at a glance.</h1>
+</style></head><body><main><span class="k">freshrss-eveng2 · open data</span><h1>News from your feeds,<br>at a glance.</h1>
 <p>Static snapshot that powers the <strong>FreshRSS</strong> app on Even Realities G2 glasses.</p>
 <p><strong>${list.length}</strong> stories · <strong>${okCount}/${SOURCES.length}</strong> sources online · updated ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} .</p>
 <p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacy</a> · <a href="https://github.com/dylanmaniatakes/freshrss-eveng2">source</a></p>
@@ -968,27 +968,28 @@ code{background:#1a1a18;padding:3px 6px;border-radius:6px;color:#fef991} a{color
   await writeFile(
     join(OUT_DIR, 'privacy.html'),
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FreshRSS · Privacy</title><style>
+<title>freshrss-eveng2 · Privacy</title><style>
 :root{color-scheme:dark}body{margin:0;background:#0c0c0b;color:#f2efe8;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:700px;margin:0 auto;padding:48px 24px 72px} .k{display:inline-block;padding:4px 10px;border:1px solid #fef991;color:#fef991;border-radius:999px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 h1{font-size:46px;line-height:1;letter-spacing:-.03em;margin:20px 0 8px} h2{font-size:20px;margin:34px 0 8px;letter-spacing:-.01em} p,li{color:#b9b4a7}
 a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 </style></head><body><main>
-<span class="k">farol custom · privacy</span>
+<span class="k">freshrss-eveng2 · privacy</span>
 <h1>Privacy,<br>without the fine print.</h1>
-<p>FreshRSS is a news reader for Even Realities G2 glasses. It has no login, asks for no personal data, and uses no trackers.</p>
-<h2>What the app does</h2>
-<p>The app downloads a public headlines and articles file from <a href="https://dylanmaniatakes.github.io/freshrss-eveng2/data/latest.json">dylanmaniatakes.github.io/freshrss-eveng2</a>, maintained by a bot that reads the public RSS feeds listed in the app. No information about you is sent in that request.</p>
+<p>freshrss-eveng2 is a news reader for Even Realities G2 glasses. It has no account, asks for no personal data, and uses no trackers.</p>
+<h2>What the app sends and where</h2>
+<p>Your FreshRSS instance URL, username, and API password/token are stored on your device and sent only to the FreshRSS server you configure, so the app can read your subscriptions, labels, and reading-list items.</p>
+<p>The Dashboard widget and full-article extraction use <a href="https://g2rss.tngg.cc">g2rss.tngg.cc</a> (or the widget host you configure). The widget request carries your FreshRSS URL, username, and token so the server can fetch your headlines; they are not stored. Article requests send only the article URL.</p>
 <h2>What stays on your phone</h2>
-<p>Bookmarks, settings, edition cache, and the last open article stay in Even Hub local storage (or browser storage in development mode). They never leave your device. Uninstalling the app may remove this data.</p>
+<p>FreshRSS settings, bookmarks, edition cache, and the last open article stay in Even Hub local storage (or browser storage in development mode). Uninstalling the app may remove this data.</p>
 <h2>Voice search</h2>
-<p>When the Even Hub WebView offers speech recognition, audio is processed by the system/browser service under the platform policy. FreshRSS does not record or send audio to its own servers. If the feature is unavailable, use phone keyboard dictation.</p>
+<p>When the Even Hub WebView offers speech recognition, audio is processed by the system/browser service under the platform policy. freshrss-eveng2 does not record or send audio to its own servers. If the feature is unavailable, use phone keyboard dictation.</p>
 <h2>Links to publishers</h2>
-<p>Opening the original version leaves FreshRSS and navigates to the publisher's site, subject to its privacy policy. FreshRSS does not control those sites.</p>
+<p>Opening the original version leaves the app and navigates to the publisher's site, subject to its privacy policy. freshrss-eveng2 does not control those sites.</p>
 <h2>Third-party content</h2>
-<p>News belongs to the publishers that published it. FreshRSS only organizes public feeds and always credits the source and original link. To request removal of content from the aggregator, open an issue in the project repository.</p>
+<p>News belongs to the publishers that published it. freshrss-eveng2 organizes the feeds you configured and always credits the source and original link. To request removal of content, open an issue in the project repository.</p>
 <h2>Contact</h2>
-<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a>.</p>
+<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/freshrss-eveng2/issues">github.com/dylanmaniatakes/freshrss-eveng2/issues</a> · <a href="mailto:dylan@tngg.cc">dylan@tngg.cc</a>.</p>
 <p><small>Last updated: ${new Date().toLocaleDateString('en-US', { timeZone: 'America/Sao_Paulo' })} · FreshRSS 1.3.0</small></p>
 </main></body></html>`,
   )
