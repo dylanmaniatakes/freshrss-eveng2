@@ -9,7 +9,7 @@
   "permissions": [
     {
       "name": "network",
-      "desc": "Busca o feed do Farol Custom e configurações no seu endpoint.",
+      "desc": "Fetches the Farol Custom snapshot and settings from your endpoint.",
       "whitelist": [
         "https://dylanmaniatakes.github.io"
       ]

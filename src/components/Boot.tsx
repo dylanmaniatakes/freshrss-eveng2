@@ -9,7 +9,7 @@ export function BootSplash({ leaving }: { leaving: boolean }) {
         <span className="splash__beam splash__beam--2" />
         <span className="splash__dot"><BeaconMark size={38} /></span>
       </div>
-      <div className="splash__word">Além dos Pontos</div>
+      <div className="splash__word">Farol Custom</div>
       <p className="splash__tag">{t('Notícias além do óbvio.')}</p>
       <div className="splash__bar"><span /></div>
     </div>

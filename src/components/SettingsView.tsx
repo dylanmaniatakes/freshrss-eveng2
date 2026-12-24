@@ -320,7 +320,7 @@ export function SettingsView({
           onClick={async () => {
             if (!window.confirm(t('Limpar o cache de notícias? Seus salvos continuam guardados.'))) return
             await onClearCache()
-            onToast(t('Cache limpo. O Além dos Pontos vai buscar novidades.'))
+            onToast(t('Cache limpo. O Farol Custom vai buscar novidades.'))
           }}
         >
           <span className="setting-row__icon"><TrashIcon size={18} /></span>
@@ -345,8 +345,8 @@ export function SettingsView({
       <footer className="about">
         <span className="about__mark" aria-hidden="true">◈</span>
         <div>
-          <strong>Além dos Pontos</strong>
-          <span>{t('versão 1.0.3 · feito para Even Realities G2')}</span>
+          <strong>Farol Custom</strong>
+          <span>{t('version 1.3.0 · made for Even Realities G2')}</span>
           <button className="about__link" onClick={() => window.open('https://github.com/dylanmaniatakes/farol-noticias-custom/', '_blank', 'noopener')}>
             github.com/dylanmaniatakes/farol-noticias-custom <ExternalIcon size={12} />
           </button>

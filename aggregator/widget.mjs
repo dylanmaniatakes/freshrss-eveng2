@@ -84,21 +84,21 @@ export function buildWidget(latest, nowMs = Date.now()) {
     const name = source?.short || source?.name || ''
     return [name.toUpperCase(), stampOf(article.publishedAt, nowMs)].filter(Boolean).join(' · ')
   }
-  const head = `ALÉM DOS PONTOS${Number.isFinite(generatedMs) ? ` · ${clockFormat.format(generatedMs)}` : ''}`
+  const head = `FAROL CUSTOM${Number.isFinite(generatedMs) ? ` · ${clockFormat.format(generatedMs)}` : ''}`
   const [first, second, third] = stories
   return {
     generatedAt: latest?.generatedAt ?? new Date(nowMs).toISOString(),
     head,
-    total: stories.length ? `${latest?.total ?? 0} matérias` : 'Sem notícias agora',
+    total: stories.length ? `${latest?.total ?? 0} matérias` : 'No news right now',
     card: {
       src1: label(first),
-      top1: first ? fitLines(first.title, WIDGET.card.headlineLines, WIDGET.card.width) : 'Sem notícias agora',
+      top1: first ? fitLines(first.title, WIDGET.card.headlineLines, WIDGET.card.width) : 'No news right now',
       src2: label(second),
       top2: second ? fitLines(second.title, WIDGET.card.secondLines, WIDGET.card.width) : '',
     },
     expanded: {
       src1: label(first),
-      top1: first ? fitLines(first.title, WIDGET.expanded.headlineLines, WIDGET.expanded.width) : 'Sem notícias agora',
+      top1: first ? fitLines(first.title, WIDGET.expanded.headlineLines, WIDGET.expanded.width) : 'No news right now',
       src2: label(second),
       top2: second ? fitLines(second.title, WIDGET.expanded.headlineLines, WIDGET.expanded.width) : '',
       src3: label(third),

@@ -1,13 +1,11 @@
-Além dos Pontos transforma os feeds de 23 veículos brasileiros em uma edição única, feita para o celular e para os óculos Even Realities G2.
+Farol Custom turns public RSS feeds — and any custom feeds you add, including a FreshRSS shared query — into one editorial edition built for your phone and your Even Realities G2 glasses.
 
-Na capa, a manchete do momento. Nos filtros, política, economia, mundo, esportes, tecnologia, cultura, cidades, justiça, saúde e ciência. Nas fontes, G1, Folha, Valor, InfoMoney, UOL, Crusoé, O Antagonista, Intercept Brasil, Poder360, Metrópoles, Agência Brasil, Brasil de Fato, Veja, Exame, CNN Brasil, Jovem Pan, Nexo, Aos Fatos, Ponte, Alma Preta, Brasil 247, Fórum e DCM.
+Add your own sources in Settings, point the app at your own snapshot host, and read on the glasses with a high-contrast text interface: a focused headline card, source filters, saved articles, and a Dashboard widget with the latest headlines.
 
-O celular tem tipografia editorial, capa com arte generativa, busca por voz ou teclado e leitura confortável. Os óculos têm quatro manchetes por tela, leitura paginada e um menu que abre com dois toques — para atualizar, filtrar por fonte, salvar e sair.
+The phone app brings an editorial type-led interface, generative cover art, voice or keyboard search, and a comfortable reader. The glasses show four headlines per screen, line-accurate pagination, and a two-tap action menu to refresh, filter by source, save, or exit.
 
-Salve uma matéria no celular ou nos óculos: o texto vai junto e fica disponível offline. A edição é atualizada de 15 em 15 minutos, automaticamente, ou na hora, com um gesto nos óculos.
+Save a story on the phone or on the glasses; the full text is stored with it and stays readable offline. The edition refreshes every 15 minutes automatically — or manually with a gesture on the glasses.
 
-Sem login, sem anúncios, sem rastreamento. As notícias pertencem aos veículos; o app sempre mostra a fonte e o link original.
+No account, no ads, no tracking. News belongs to the publishers; the app always credits the source and links to the original.
 
-Um farol para não se perder no noticiário.
-
-Interface em português e inglês: o app detecta o idioma do celular ou você escolhe nos Ajustes. As notícias continuam no idioma dos veículos.
+Based on the open-source Além dos Pontos by André Badini.

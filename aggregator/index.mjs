@@ -943,48 +943,48 @@ async function main() {
   const okCount = sourcesOut.filter((s) => s.ok).length
   await writeFile(
     join(OUT_DIR, 'index.html'),
-    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Além dos Pontos · dados</title><style>
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farol Custom · data</title><style>
 :root{color-scheme:dark}body{margin:0;background:#0c0c0b;color:#f2efe8;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;min-height:100vh;place-items:center}
 main{max-width:620px;padding:40px} .k{display:inline-block;padding:4px 10px;border:1px solid #fef991;color:#fef991;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 h1{font-size:54px;line-height:.95;letter-spacing:-.04em;margin:24px 0 8px;font-weight:700} p{color:#b7b3a8}
 code{background:#1a1a18;padding:3px 6px;border-radius:6px;color:#fef991} a{color:#fef991}
-</style></head><body><main><span class="k">alemdospontos · dados abertos</span><h1>Notícias do Brasil,<br>num olhar.</h1>
-<p>Snapshot estático que alimenta o plugin <strong>Além dos Pontos</strong> nos óculos Even Realities G2.</p>
-<p><strong>${list.length}</strong> matérias · <strong>${okCount}/${SOURCES.length}</strong> fontes no ar · atualizado em ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (Brasília).</p>
-<p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacidade</a> · <a href="https://github.com/dylanmaniatakes/farol-noticias-custom">código</a></p>
-<p style="font-size:12px;color:#6d6a62">Atualização automática a cada 15 minutos via GitHub Actions. Conteúdo de terceiros; os direitos são dos veículos originais.</p></main></body></html>`,
+</style></head><body><main><span class="k">farol custom · open data</span><h1>News from your feeds,<br>at a glance.</h1>
+<p>Static snapshot that powers the <strong>Farol Custom</strong> app on Even Realities G2 glasses.</p>
+<p><strong>${list.length}</strong> stories · <strong>${okCount}/${SOURCES.length}</strong> sources online · updated ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} .</p>
+<p><a href="./data/latest.json">data/latest.json</a> · <a href="./privacy.html">privacy</a> · <a href="https://github.com/dylanmaniatakes/farol-noticias-custom">source</a></p>
+<p style="font-size:12px;color:#6d6a62">Automatic updates every 15 minutes via GitHub Actions. Third-party content; rights belong to the original publishers.</p></main></body></html>`,
   )
 
   await writeFile(
     join(OUT_DIR, 'privacy.html'),
-    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Além dos Pontos · Privacidade</title><style>
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farol Custom · Privacy</title><style>
 :root{color-scheme:dark}body{margin:0;background:#0c0c0b;color:#f2efe8;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:700px;margin:0 auto;padding:48px 24px 72px} .k{display:inline-block;padding:4px 10px;border:1px solid #fef991;color:#fef991;border-radius:999px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 h1{font-size:46px;line-height:1;letter-spacing:-.03em;margin:20px 0 8px} h2{font-size:20px;margin:34px 0 8px;letter-spacing:-.01em} p,li{color:#b9b4a7}
 a{color:#fef991} small{color:#7d786c} strong{color:#f2efe8}
 </style></head><body><main>
-<span class="k">farol · privacidade</span>
-<h1>Privacidade,<br>sem letra miúda.</h1>
-<p>Além dos Pontos é um leitor de notícias para os óculos Even Realities G2. Ele não tem login, não pede dados pessoais e não usa rastreadores.</p>
-<h2>O que o app faz</h2>
-<p>O app baixa um arquivo público de manchetes e matérias do endereço <a href="https://dylanmaniatakes.github.io/farol-noticias-custom/data/latest.json">dylanmaniatakes.github.io/farol-noticias-custom</a>, mantido por um robô que lê os feeds RSS públicos dos veículos citados no app. Nenhuma informação sua é enviada nesse pedido.</p>
-<h2>O que fica no seu celular</h2>
-<p>Favoritos, ajustes, cache da edição e a última matéria aberta ficam no armazenamento local do Even Hub (ou no armazenamento do navegador, em modo de desenvolvimento). Eles não saem do seu aparelho. Ao desinstalar o app, esses dados podem ser removidos pelo sistema.</p>
-<h2>Busca por voz</h2>
-<p>Quando o WebView do Even Hub oferece reconhecimento de voz, o áudio é processado pelo serviço do sistema/navegador, conforme a política da plataforma. O app não grava nem envia áudio para servidores próprios. Se o recurso não estiver disponível, use o ditado do teclado do celular.</p>
-<h2>Links para os veículos</h2>
-<p>Ao abrir a versão original, você sai do Farol e passa a navegar no site do veículo, sujeito à política de privacidade dele. Além dos Pontos não controla esses sites.</p>
-<h2>Conteúdo de terceiros</h2>
-<p>As notícias pertencem aos veículos que as publicaram. O Farol apenas organiza os feeds públicos e sempre indica a fonte e o link original. Para pedir a remoção de um conteúdo do agregador, abra uma issue no repositório do projeto.</p>
-<h2>Contato</h2>
-<p>Dúvidas, sugestões ou remoção de conteúdo: <a href="https://github.com/dylanmaniatakes/farol-noticias-custom/issues">github.com/dylanmaniatakes/farol-noticias-custom/issues</a>.</p>
-<p><small>Última atualização: ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} · Além dos Pontos 1.0.0</small></p>
+<span class="k">farol custom · privacy</span>
+<h1>Privacy,<br>without the fine print.</h1>
+<p>Farol Custom is a news reader for Even Realities G2 glasses. It has no login, asks for no personal data, and uses no trackers.</p>
+<h2>What the app does</h2>
+<p>The app downloads a public headlines and articles file from <a href="https://dylanmaniatakes.github.io/farol-noticias-custom/data/latest.json">dylanmaniatakes.github.io/farol-noticias-custom</a>, maintained by a bot that reads the public RSS feeds listed in the app. No information about you is sent in that request.</p>
+<h2>What stays on your phone</h2>
+<p>Bookmarks, settings, edition cache, and the last open article stay in Even Hub local storage (or browser storage in development mode). They never leave your device. Uninstalling the app may remove this data.</p>
+<h2>Voice search</h2>
+<p>When the Even Hub WebView offers speech recognition, audio is processed by the system/browser service under the platform policy. Farol Custom does not record or send audio to its own servers. If the feature is unavailable, use phone keyboard dictation.</p>
+<h2>Links to publishers</h2>
+<p>Opening the original version leaves Farol Custom and navigates to the publisher's site, subject to its privacy policy. Farol Custom does not control those sites.</p>
+<h2>Third-party content</h2>
+<p>News belongs to the publishers that published it. Farol Custom only organizes public feeds and always credits the source and original link. To request removal of content from the aggregator, open an issue in the project repository.</p>
+<h2>Contact</h2>
+<p>Questions, suggestions, or content removal: <a href="https://github.com/dylanmaniatakes/farol-noticias-custom/issues">github.com/dylanmaniatakes/farol-noticias-custom/issues</a>.</p>
+<p><small>Last updated: ${new Date().toLocaleDateString('en-US', { timeZone: 'America/Sao_Paulo' })} · Farol Custom 1.3.0</small></p>
 </main></body></html>`,
   )
 
-  log(`snapshot: ${list.length} matérias · latest=${(JSON.stringify(latest).length / 1024).toFixed(0)}KB · artigos=${(bytes / 1024).toFixed(0)}KB · fontes ok=${okCount}/${SOURCES.length}`)
+  log(`snapshot: ${list.length} stories · latest=${(JSON.stringify(latest).length / 1024).toFixed(0)}KB · articles=${(bytes / 1024).toFixed(0)}KB · sources ok=${okCount}/${SOURCES.length}`)
 }
 
 main().catch((error) => {

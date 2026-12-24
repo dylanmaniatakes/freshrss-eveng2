@@ -19,7 +19,7 @@ export function resolveLanguage(setting: LanguageSetting): Lang {
     if (code.startsWith('en')) return 'en'
   
 }
-  return 'pt'
+  return 'en'
 
 }
 
@@ -147,10 +147,10 @@ const EN: Record<string, string> = {
   'Ainda só temos o resumo — abra no celular': 'Still only the summary — open on the phone',
   'Buscar texto completo': 'Get full text',
   'Buscando texto completo…': 'Getting full text…',
-  'Esta matéria chegou ao Além dos Pontos apenas com o resumo. Tente buscar o texto completo (versão pública ou arquivada) ou abra o original.':
-    'This story reached Além dos Pontos as a summary only. Try the full text (public or archived version) or open the original.',
-  'Esta matéria ainda não tem texto completo no Além dos Pontos. Abra a versão original no celular.':
-    'This story does not have the full text on Além dos Pontos yet. Open the original on your phone.',
+  'Esta matéria chegou ao Farol Custom apenas com o resumo. Tente buscar o texto completo (versão pública ou arquivada) ou abra o original.':
+    'This story reached Farol Custom as a summary only. Try the full text (public or archived version) or open the original.',
+  'Esta matéria ainda não tem texto completo no Farol Custom. Abra a versão original no celular.':
+    'This story does not have the full text on Farol Custom yet. Open the original on your phone.',
   'O farol ainda não acendeu': 'The beacon is not lit yet',
   'Não recebemos a edição de hoje. Verifique sua conexão e puxe a atualização — o serviço publica notícias a cada 15 minutos.':
     'We have not received today’s edition. Check your connection and pull to refresh — the service publishes news every 15 minutes.',
@@ -331,7 +331,7 @@ const EN: Record<string, string> = {
   'Abrir endpoint de dados': 'Open data endpoint',
   'Limpar cache': 'Clear cache',
   'Limpar o cache de notícias? Seus salvos continuam guardados.': 'Clear the news cache? Your saved stories are kept.',
-  'Cache limpo. O Além dos Pontos vai buscar novidades.': 'Cache cleared. Além dos Pontos will look for updates.',
+  'Cache limpo. O Farol Custom vai buscar novidades.': 'Cache cleared. Farol Custom will look for updates.',
   'Mantém os salvos no celular': 'Keeps saved stories on the phone',
   'Salvos offline': 'Saved offline',
   'no Even Hub': 'in Even Hub',
@@ -379,7 +379,7 @@ const EN: Record<string, string> = {
   '◀  Voltar à leitura': '◀  Back to reading',
   '▶  Atualizar notícias': '▶  Refresh news',
   '▷  Filtrar por fonte': '▷  Filter by source',
-  '×  Sair do Além dos Pontos': '×  Exit Além dos Pontos',
+  '×  Sair do Farol Custom': '×  Exit Farol Custom',
   '●  Todas as fontes': '●  All sources',
   'NADA SALVO AINDA': 'NOTHING SAVED YET',
   'Abra uma matéria e toque': 'Open a story and tap',
@@ -394,8 +394,8 @@ const EN: Record<string, string> = {
   '! SEM CONEXÃO — TENTE DE NOVO': '! NO CONNECTION — TRY AGAIN',
   'Modo navegador — sem óculos conectados': 'Browser mode — no glasses connected',
   'falha ao iniciar': 'failed to start',
-  '(Resumo do Além dos Pontos. A íntegra está disponível no site da fonte.)':
-    '(Além dos Pontos summary. The full story is available on the source site.)',
+  '(Resumo do Farol Custom. A íntegra está disponível no site da fonte.)':
+    '(Farol Custom summary. The full story is available on the source site.)',
   '▲ ▼  navegar e virar página': '▲ ▼  navigate and turn page',
   '●    abrir a matéria': '●    open the story',
   'Menu: atualizar, filtrar, salvos': 'Menu: refresh, filter, saved',
@@ -446,5 +446,21 @@ const EN: Record<string, string> = {
   'Prévia aproximada do que aparece nos óculos': 'Approximate preview of the glasses display',
   'prévia aproximada do visor · 576 × 288': 'approximate preview of the display · 576 × 288',
   'Últimas notícias': 'Latest news',
+
+  'Feeds personalizados': 'Custom feeds',
+  'FreshRSS ou RSS': 'FreshRSS or RSS',
+  'Base do snapshot': 'Snapshot base',
+  'Onde o app busca latest.json e widget.json. Deixe vazio para o padrão.': 'Where the app fetches latest.json and widget.json. Leave empty for the default.',
+  'Endpoint salvo': 'Endpoint saved',
+  'Use uma URL http(s) válida': 'Use a valid http(s) URL',
+  'Remover feed': 'Remove feed',
+  'Adicionar feed': 'Add feed',
+  'Nome | https://rss.exemplo.com/feed.xml': 'Name | https://rss.example.com/feed.xml',
+  'Adicionar': 'Add',
+  'Aceita uma linha por feed no formato Nome | URL, ou uma lista JSON.': 'Accepts one line per feed as Name | URL, or a JSON list.',
+  'Feed adicionado': 'Feed added',
+  'URL de feed inválida': 'Invalid feed URL',
+  'Esses feeds são gravados como fonte do seu snapshot quando o agregador roda com --sources. O widget do painel usa o mesmo snapshot.': 'These feeds become a source in your snapshot when the aggregator runs with --sources. The Dashboard widget uses the same snapshot.',
+  'version 1.3.0 · made for Even Realities G2': 'version 1.3.0 · made for Even Realities G2',
 
 }

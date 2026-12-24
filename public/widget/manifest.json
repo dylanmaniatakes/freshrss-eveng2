@@ -29,20 +29,20 @@
     "response": {
       "generatedAt": "2026-12-08T14:00:00.000Z",
       "head": "FAROL CUSTOM · 11:00",
-      "total": "560 matérias",
+      "total": "560 stories",
       "card": {
-        "src1": "G1 · 10:52",
-        "top1": "Congresso aprova orçamento de 2027 após acordo de última hora entre governo e…",
-        "src2": "VALOR · 10:47",
-        "top2": "Dólar recua e bolsa sobe com dados de inflação…"
+        "src1": "FRESHRSS · 10:52",
+        "top1": "Custom RSS headline from your feed appears here on the glasses display",
+        "src2": "FRESHRSS · 10:47",
+        "top2": "Second headline from your custom feed"
       },
       "expanded": {
-        "src1": "G1 · 10:52",
-        "top1": "Congresso aprova orçamento de 2027 após acordo de última hora entre governo e…",
-        "src2": "VALOR · 10:47",
-        "top2": "Dólar recua e bolsa sobe com dados de inflação abaixo do esperado",
-        "src3": "FOLHA · 10:40",
-        "top3": "STF retoma julgamento sobre regras para plataformas digitais"
+        "src1": "FRESHRSS · 10:52",
+        "top1": "Custom RSS headline from your feed appears here on the glasses display",
+        "src2": "FRESHRSS · 10:47",
+        "top2": "Second headline from your custom feed",
+        "src3": "FRESHRSS · 10:40",
+        "top3": "Third headline from your custom feed"
       }
     }
   },

@@ -1,187 +1,234 @@
-# Além dos Pontos
+# Farol Custom
 
-> **Notícias além do óbvio.**
+> **News beyond the obvious.**
 >
-> **Nome na loja e marca:** Além dos Pontos · **repositório e dados:** `farol-noticias`.
-> Um leitor editorial para os óculos **Even Realities G2** e para o celular, com 23 veículos brasileiros, busca por voz, favoritos offline e atualização a cada 15 minutos.
+> **Based on Além dos Pontos** by André Badini. This fork adds **custom RSS / FreshRSS feeds** and a configurable data endpoint for the **Even Realities G2** glasses and phone.
+>
+> **Repository and data:** `farol-noticias-custom`.
 
-![Além dos Pontos no celular](store/screenshots/home-light.png)
+![Farol Custom on phone](store/screenshots/home-light.png)
 
 <p align="center">
-  <img src="store/screenshots/glasses-home.png" width="576" alt="Lista de notícias no visor do G2" />
-  <img src="store/screenshots/glasses-article.png" width="576" alt="Leitura de matéria no visor do G2" />
+  <img src="store/screenshots/glasses-home.png" width="576" alt="News list on the G2 display" />
+  <img src="store/screenshots/glasses-article.png" width="576" alt="Article reading view on the G2 display" />
 </p>
 
-## O que é
+## What it is
 
-Além dos Pontos organiza os feeds RSS públicos de **G1, Folha, Valor, InfoMoney, UOL, Crusoé, O Antagonista, Intercept Brasil, Poder360, Metrópoles, Agência Brasil, Brasil de Fato, Veja, Exame, CNN Brasil, Jovem Pan, Nexo, Aos Fatos, Ponte, Alma Preta, Brasil 247, Fórum e DCM** em uma edição única, curada por um robô a cada 15 minutos.
+Farol Custom turns public RSS feeds — plus any custom feeds you add, such as a FreshRSS shared query — into one editorial edition, refreshed by a bot every 15 minutes.
 
-No celular, o app tem uma interface editorial própria (papel, tinta e o amarelo Even) para navegar, filtrar por categoria e fonte, buscar por voz ou teclado, ler a matéria inteira e guardar o que importa. Nos óculos, uma interface em texto de alto contraste, pensada para 576 × 288, com quatro manchetes por tela, paginação por linha e menu de ações por gesto.
+On the phone, the app has its own editorial interface (paper, ink, and Even yellow) for browsing, filtering by category and source, searching by voice or keyboard, reading full articles, and saving what matters. On the glasses, a high-contrast text interface designed for 576 × 288, with four headlines per screen, line-by-line pagination, and a gesture-driven action menu.
 
-O plugin é um app web (Vite + React + TypeScript) que roda no WebView do Even Hub e usa o `@evenrealities/even_hub_sdk` para desenhar nos óculos, persistir favoritos e reagir a toques e deslizes.
+The plugin is a web app (Vite + React + TypeScript) that runs inside the Even Hub WebView and uses `@evenrealities/even_hub_sdk` to draw on the glasses, persist bookmarks, and react to taps and swipes.
 
-## Recursos
+## Features
 
-- **23 fontes brasileiras** em um só lugar, com diversidade editorial na home (no máximo 2 manchetes por veículo).
-- **Edição sempre fresca**: robô no GitHub Actions a cada 15 minutos; o app confere novidades a cada 15 minutos (configurável em 5/15/30 min ou manual).
-- **Leitura completa** quando o veículo publica o texto no feed ou permite extração — o robô também tenta o Jina Reader e snapshots públicos do Internet Archive; resumo honesto quando não permite, com link para a versão original.
-- **Favoritos offline** guardados no armazenamento do Even Hub, com o texto da matéria junto.
-- **Busca local** por título, resumo, fonte e palavras-chave extraídas do texto — sem enviar a pesquisa para servidor nenhum.
-- **Busca por voz** quando o WebView expõe reconhecimento de fala; caso contrário, o app orienta o uso do ditado do teclado.
-- **Filtros** por categoria (política, economia, mundo, esportes, tecnologia, cultura, cidades, justiça, saúde, ciência) e por fonte, com persistência.
-- **Filtro por fonte também nos óculos**, refletido no celular.
-- **Gestos no G2**: deslizar para navegar, um toque para abrir; na lista inicial, dois toques abrem o diálogo de saída do sistema e o último item (☰ Menu) abre o menu de ações; dentro da matéria, um ou dois toques abrem as ações e deslizar vira a página.
-- **Salvar nos óculos** abrindo a matéria e tocando → ★ Salvar; o favorito aparece na hora no celular.
-- **Atualização manual por gesto** nos óculos: 2 toques → ▶ Atualizar notícias.
-- **Widget no Dashboard do G2** (app Even 2.5.0+): as manchetes mais recentes, uma por veículo, em cartão (2) e expandido (3), lidas de `data/widget.json` no GitHub Pages a cada 15 minutos. Declarado em `public/widget/` (manifesto, layout, fixture e ícone) e gerado pelo robô em `aggregator/widget.mjs`.
-- **Menu contextual do sistema** (toque e depois toque longo, app Even 2.2.9+): atualizar, últimas notícias, salvos, filtrar por fonte e salvar/remover a matéria aberta.
-- **Interface clara/escura**, tipografia editorial (Instrument Serif + Inter Tight), ilustrações generativas sem imagens remotas.
-- **Sem login, sem analytics, sem rastreamento.**
+- **Custom feeds** in Settings: add `Name | URL` lines or a JSON list, stored on the phone. Supports FreshRSS shared-query URLs and any RSS/Atom feed.
+- **Configurable snapshot endpoint**: point the app at your own `latest.json` / `widget.json` host.
+- **23 built-in Brazilian sources** in one place, with editorial diversity on the home screen (at most 2 headlines per outlet).
+- **Always-fresh edition**: GitHub Actions bot every 15 minutes; the app checks for updates every 15 minutes (configurable to 5/15/30 minutes or manual).
+- **Full-text reading** when the publisher includes the text in the feed or allows extraction — the bot also tries Jina Reader and public Internet Archive snapshots; an honest summary with a link to the original when it cannot.
+- **Offline bookmarks** stored in Even Hub storage, with the article text.
+- **Local search** by title, summary, source, and keywords extracted from the text — no search query is sent to any server.
+- **Voice search** when the WebView exposes speech recognition; otherwise the app guides you to use keyboard dictation.
+- **Filters** by category (politics, business, world, sports, technology, culture, cities, justice, health, science) and by source, persisted.
+- **Source filter also on the glasses**, synced to the phone.
+- **G2 gestures**: swipe to navigate, one tap to open; on the home list, two taps open the system exit dialog and the last item (☰ Menu) opens the action menu; inside an article, one or two taps open actions and swiping turns the page.
+- **Save on the glasses** by opening an article and tapping → ★ Save; the bookmark appears on the phone immediately.
+- **Manual refresh by gesture** on the glasses: 2 taps → ▶ Refresh news.
+- **G2 Dashboard widget** (Even App 2.5.0+): the latest headlines, one per source, in card (2) and expanded (3) views, read from `data/widget.json` on GitHub Pages every 15 minutes. Declared in `public/widget/` (manifest, layout, fixture, and icon) and generated by the bot in `aggregator/widget.mjs`.
+- **System context menu** (tap then long tap, Even App 2.2.9+): refresh, latest news, saved, filter by source, and save/remove the open article.
+- **Light/dark interface**, editorial typography (Instrument Serif + Inter Tight), generative illustrations with no remote images.
+- **No login, no analytics, no tracking.**
 
-## Idiomas
+## Languages
 
-A interface do Além dos Pontos existe em **português** e **inglês**. O padrão é `Automático`: o app usa `navigator.language`/`navigator.languages` do WebView (o SDK do Even Hub não tem API de idioma do sistema; `UserInfo` só expõe `country`). Se o idioma detectado não for português nem inglês, o app cai em português, o idioma das notícias.
+The interface is available in **English** and **Portuguese**. The default is English. The `Auto` option uses the WebView's `navigator.language` / `navigator.languages` (the Even Hub SDK has no system-language API; `UserInfo` only exposes `country`). If the detected language is neither English nor Portuguese, the app falls back to English.
 
-A escolha manual fica em **Ajustes → Idioma** (Automático, Português, English) e também há um atalho **◈ English/Português** no menu dos óculos. A preferência é persistida no armazenamento do Even Hub. As notícias, títulos, resumos e nomes dos veículos permanecem no idioma original — português —; apenas a interface é traduzida.
+The manual choice is in **Settings → Language** (Auto, English, Português), and there is also an **◈ English/Português** shortcut in the glasses menu. The preference is persisted in Even Hub storage. News headlines, summaries, and outlet names remain in their original language — Portuguese —; only the interface is translated.
 
-## Como funciona
+## How it works
 
 ```
- feeds RSS ──► GitHub Actions (a cada 15 min) ──► GitHub Pages (JSON estático, CORS *)
+ RSS feeds ──► GitHub Actions (every 15 min) ──► GitHub Pages (static JSON, CORS *)
                                                         │
                                      ┌──────────────────┴──────────────────┐
-                                     │  WebView do Even Hub (este app)     │
+                                     │  Even Hub WebView (this app)        │
                                      │  React + TypeScript                 │
-                                     │  ├── celular: UI editorial          │
-                                     │  └── óculos: SDK 0.0.16 / 576×288  │
+                                     │  ├── phone: editorial UI            │
+                                     │  └── glasses: SDK 0.0.16 / 576×288  │
                                      └─────────────────────────────────────┘
 ```
 
-O webview de um app do Even Hub é um navegador de verdade: CORS vale, e a maioria dos feeds brasileiros não manda `Access-Control-Allow-Origin`. Por isso os dados não são buscados direto do celular: um workflow do GitHub Actions lê os feeds, extrai o texto das matérias, normaliza tudo e publica
+The WebView of an Even Hub app is a real browser: CORS applies, and most Brazilian feeds do not send `Access-Control-Allow-Origin`. That is why the data is not fetched directly from the phone: a GitHub Actions workflow reads the feeds, extracts article text, normalizes everything, and publishes:
 
-- `data/latest.json` — manchetes e metadados (leve, consultado com frequência);
-- `data/widget.json` — textos prontos do Widget do Dashboard (manchetes já cortadas para o visor);
-- `data/a/<id>.json` — texto completo de cada matéria (buscado só quando você abre).
+- `data/latest.json` — headlines and metadata (lightweight, polled frequently);
+- `data/widget.json` — pre-cut Dashboard widget text (headlines already fitted to the display);
+- `data/a/<id>.json` — full text of each article (fetched only when you open it).
 
-O GitHub Pages responde `Access-Control-Allow-Origin: *`, então o app consegue ler o snapshot em qualquer aparelho. Na build da loja, o snapshot gerado é retirado do `.ehpk`: o app usa o endpoint remoto e o cache do telefone; o snapshot local fica para desenvolvimento.
+GitHub Pages returns `Access-Control-Allow-Origin: *`, so the app can read the snapshot on any device. In the store build, the generated snapshot is removed from the `.ehpk`: the app uses the remote endpoint and the phone cache; the local snapshot is for development.
 
-O robô guarda um arquivo de matérias em cache (GitHub Actions cache) para não reextrair o mesmo texto a cada rodada, mantém 96 horas de edição e limita o volume por veículo. O resultado é auditável: cada matéria tem link, fonte, horário e resumo.
+The bot keeps a cached article archive (GitHub Actions cache) so it does not re-extract the same text every run, keeps 96 hours of editions, and caps volume per outlet. The result is auditable: every article has a link, source, time, and summary.
 
-## Fontes
+## Custom feeds and FreshRSS
 
-| Veículo | Tipo | Feed |
+### Add feeds in the app
+
+Open **Settings → Custom feeds** and add one line per feed:
+
+```
+Name | https://example.com/feed.xml
+FreshRSS | https://rss.example.com/f.php?f=all&hours=48&...share-token...
+```
+
+You can also paste a JSON array:
+
+```json
+[
+  {
+    "name": "FreshRSS",
+    "short": "FRESHRSS",
+    "feed": "https://rss.example.com/f.php?f=all&hours=48&...share-token...",
+    "color": "#2D6A4F",
+    "kind": "Aggregator",
+    "tag": "Personal"
+  }
+]
+```
+
+The list is stored on the phone. Use the **Snapshot base** field in the same card to point the app at your own `latest.json` / `widget.json` host.
+
+### Aggregate with custom sources
+
+The aggregator accepts `--sources <file>` or the `FAROL_SOURCES` environment variable. The file can be JSON or lines in `Name | URL` format:
+
+```bash
+node aggregator/index.mjs --out dist --sources ./sources.json
+```
+
+Custom sources are merged into `latest.json` and `widget.json`; if a source name matches a built-in source, it overrides that entry.
+
+### FreshRSS
+
+Publish a FreshRSS **shared query** (bookmark a view and enable Share → RSS), then use the generated URL as the feed. The plain `f.php` URL without the share token returns the site favicon, not RSS.
+
+## Sources
+
+| Outlet | Type | Feed |
 |---|---|---|
 | G1 | Portal | `g1.globo.com/rss/g1/` |
-| Valor Econômico | Jornal | `valor.globo.com/rss/valor/` |
+| Valor Econômico | Newspaper | `valor.globo.com/rss/valor/` |
 | InfoMoney | Portal | `infomoney.com.br/feed/` |
-| Folha de S.Paulo | Jornal | `feeds.folha.uol.com.br/emcimadahora/rss091.xml` |
+| Folha de S.Paulo | Newspaper | `feeds.folha.uol.com.br/emcimadahora/rss091.xml` |
 | UOL Notícias | Portal | `rss.uol.com.br/feed/noticias.xml` |
-| O Antagonista | Revista | `oantagonista.com.br/feed/` |
-| Crusoé | Revista | `crusoe.com.br/feed/` |
-| Intercept Brasil | Revista | `intercept.com.br/feed/` |
+| O Antagonista | Magazine | `oantagonista.com.br/feed/` |
+| Crusoé | Magazine | `crusoe.com.br/feed/` |
+| Intercept Brasil | Magazine | `intercept.com.br/feed/` |
 | Poder360 | Portal | `poder360.com.br/feed/` |
 | Metrópoles | Portal | `metropoles.com/feed` |
-| Agência Brasil | Agência | `agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml` |
-| Brasil de Fato | Jornal | `brasildefato.com.br/feed/` |
-| Veja | Revista | `veja.abril.com.br/feed/` |
-| Exame | Revista | `exame.com/feed/` |
+| Agência Brasil | Agency | `agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml` |
+| Brasil de Fato | Newspaper | `brasildefato.com.br/feed/` |
+| Veja | Magazine | `veja.abril.com.br/feed/` |
+| Exame | Magazine | `exame.com/feed/` |
 | CNN Brasil | Portal | `cnnbrasil.com.br/feed/` |
 | Jovem Pan | Portal | `jovempan.com.br/feed/` |
-| Nexo Jornal | Jornal | `nexojornal.com.br/rss.xml` |
-| Aos Fatos | Agência | `aosfatos.org/noticias/feed/` |
-| Ponte Jornalismo | Revista | `ponte.org/feed/` |
+| Nexo Jornal | Newspaper | `nexojornal.com.br/rss.xml` |
+| Aos Fatos | Agency | `aosfatos.org/noticias/feed/` |
+| Ponte Jornalismo | Magazine | `ponte.org/feed/` |
 | Alma Preta | Portal | `almapreta.com.br/feed/` |
 | Brasil 247 | Portal | `brasil247.com/feed/` |
-| Revista Fórum | Revista | `revistaforum.com.br/feed/` |
+| Revista Fórum | Magazine | `revistaforum.com.br/feed/` |
 | Diário do Centro do Mundo | Portal | `diariodocentrodomundo.com.br/feed/` |
 
-> As notícias pertencem aos veículos que as publicam. Além dos Pontos apenas organiza os feeds públicos, indica a fonte e leva ao original. Para pedir a remoção de um conteúdo, abra uma issue.
+> News content belongs to the outlets that publish it. Farol Custom only organizes public feeds, credits the source, and links to the original. To request removal of a piece of content, open an issue.
 
-## Gestos nos óculos
+## Glasses gestures
 
-| Gesto | Na lista | Lendo uma matéria | No menu |
+| Gesture | On the list | Reading an article | In the menu |
 |---|---|---|---|
-| Deslizar ▲ ▼ | rolar a lista nativa | virar página | rolar o menu |
-| 1 toque | abrir a matéria | abrir ações | escolher a ação |
-| 2 toques | abrir o menu | abrir ações | voltar |
+| Swipe ▲ ▼ | scroll the native list | turn page | scroll the menu |
+| 1 tap | open the article | open actions | choose action |
+| 2 taps | open the menu | open actions | go back |
 
-No menu: **▶ Atualizar notícias**, **▷ Filtrar por fonte**, **★ Matérias salvas**, **◈ Como usar** e **× Sair do Além dos Pontos**. O rodapé mostra a página atual, uma barra de progresso e a dica de gesto.
+In the menu: **▶ Refresh news**, **▷ Filter by source**, **★ Saved articles**, **◈ How to use**, and **× Exit Farol Custom**. The footer shows the current page, a progress bar, and a gesture hint.
 
-## Rodando localmente
+## Running locally
 
-Pré-requisitos: **Node.js 22+** e npm.
+Requirements: **Node.js 22+** and npm.
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm run simulate     # abre o simulador do Even Hub nesta URL
+npm run simulate     # opens the Even Hub simulator at this URL
 ```
 
-Para testar no seu G2, com o computador e os óculos na mesma rede:
+To test on your G2, with the computer and glasses on the same network:
 
 ```bash
-npx evenhub qr --url http://<seu-ip>:5173
+npx evenhub qr --url http://<your-ip>:5173
 ```
 
-Escaneie o QR pelo app do Even Hub.
+Scan the QR code with the Even Hub app.
 
-### Dados locais
+### Local data
 
-O app usa o snapshot publicado no GitHub Pages por padrão. Para gerar/atualizar um snapshot local em `public/data` (usado como fallback offline e durante o desenvolvimento):
+The app uses the snapshot published on GitHub Pages by default. To generate/update a local snapshot in `public/data` (used as an offline fallback and during development):
 
 ```bash
-npm run news         # gera ./dist (snapshot completo)
-npm run snapshot     # copia o snapshot para public/data
+npm run news         # generates ./dist (full snapshot)
+npm run snapshot     # copies the snapshot to public/data
 ```
 
-O snapshot local é ignorado pelo git e fica fora do `.ehpk`; `npm run pack` remove `dist/data` antes de empacotar para não levar URLs de veículos para a revisão.
+The local snapshot is gitignored and excluded from the `.ehpk`; `npm run pack` removes `dist/data` before packing so outlet URLs do not enter the review bundle.
 
-### Build e empacotamento
+### Build and packaging
 
 ```bash
 npm run build
-npm run pack         # gera farol-noticias.ehpk
-# ou manualmente:
-npx evenhub pack app.json dist -o farol-noticias.ehpk
+npm run pack         # builds alemdospontos-1.3.0.ehpk
+# or manually:
+npx evenhub pack app.json dist -o farol-custom.ehpk
 ```
 
-O `.ehpk` é o arquivo que se envia ao Even Hub. Veja [STORE.md](STORE.md) para os textos prontos de cada campo do formulário.
+The `.ehpk` is the file uploaded to Even Hub. See [STORE.md](STORE.md) for ready-to-paste copy for every form field.
 
-## Estrutura
+## Structure
 
 ```
 aggregator/
-  index.mjs          robô de coleta, extração e publicação
-  sources.mjs        catálogo de veículos, feeders e palavras-chave
+  index.mjs          collection, extraction, and publishing bot
+  sources.mjs        outlet catalog, feeds, and keywords
+  widget.mjs         Dashboard widget payload builder
 .github/workflows/
-  news.yml           cron de 15 min → GitHub Pages
+  news.yml           15-min cron → GitHub Pages
 src/
-  App.tsx            orquestra estado, leitura, filtros, óculos e sessão
-  components/        UI do celular (hero, feed, leitor, busca, salvos, ajustes)
+  App.tsx            orchestrates state, reading, filters, glasses, and session
+  components/        phone UI (hero, feed, reader, search, saved, settings)
   lib/
-    api.ts           snapshots remoto/local + cache
-    bridge.ts        detecção do host Even e acesso ao SDK
-    storage.ts       persistência em chunks no armazenamento do Even Hub
-    glasses.ts       páginas, listas, paginação e eventos do G2
-    paginate.ts      paginação por linha com as métricas do firmware
-    useVoiceSearch.ts busca por voz com fallback
-    time.ts          datas em pt-BR
-  data/meta.ts       categorias, cores e monogramas das fontes
-store/               ícone, capturas e textos de publicação
+    api.ts           remote/local snapshots + cache
+    bridge.ts        Even host detection and SDK access
+    storage.ts       chunked persistence in Even Hub storage
+    glasses.ts       G2 pages, lists, pagination, and events
+    paginate.ts      line pagination with firmware metrics
+    useVoiceSearch.ts voice search with fallback
+    time.ts          dates in pt-BR
+  data/meta.ts       categories, colors, and source monograms
+store/               icon, screenshots, and store copy
 ```
 
-## Privacidade
+## Privacy
 
-Sem conta, sem cookies de rastreamento, sem analytics. O app baixa um JSON público, guarda favoritos e ajustes no armazenamento local do Even Hub e faz a busca dentro do próprio aparelho. Leia a política completa em [PRIVACY.md](PRIVACY.md) ou em <https://andrebadini.github.io/farol-noticias/privacy.html>.
+No account, no tracking cookies, no analytics. The app downloads public JSON, keeps bookmarks and settings in Even Hub local storage, and searches on the device itself. Read the full policy in [PRIVACY.md](PRIVACY.md).
 
-## Créditos
+## Credits
 
-- [Even Realities — everything-evenhub](https://github.com/even-realities/everything-evenhub) (skills de design, SDK, simulador)
-- [evenhub-templates](https://github.com/even-realities/evenhub-templates) (padrões de paginação e ciclo de página)
-- [`@evenrealities/pretext`](https://www.npmjs.com/package/@evenrealities/pretext) (métricas de fonte do G2)
-- [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) e [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) via Fontsource (OFL)
+- Original **Além dos Pontos** by [André Badini](https://github.com/andrebadini/farol-noticias)
+- [Even Realities — everything-evenhub](https://github.com/even-realities/everything-evenhub) (design skills, SDK, simulator)
+- [evenhub-templates](https://github.com/even-realities/evenhub-templates) (pagination and page lifecycle patterns)
+- [`@evenrealities/pretext`](https://www.npmjs.com/package/@evenrealities/pretext) (G2 font metrics)
+- [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) and [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) via Fontsource (OFL)
 - [`@extractus/article-extractor`](https://github.com/extractus/article-extractor), `html-to-text`, `fast-xml-parser`
 
-## Licença
+## License
 
-Código sob [MIT](LICENSE). O conteúdo jornalístico continua sendo dos veículos originais.
+Code under [MIT](LICENSE). Journalistic content remains the property of the original outlets.

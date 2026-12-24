@@ -99,7 +99,7 @@ test('buildWidget: resposta completa, dentro de 512 bytes por campo, e vazia sem
     ],
   };
   const widget = buildWidget(latest, now);
-  assert.equal(widget.head, 'ALÉM DOS PONTOS · 11:58');
+  assert.equal(widget.head, 'FAROL CUSTOM · 11:58');
   assert.equal(widget.card.src1, 'G1 · 11:50');
   assert.equal(widget.card.src2, 'VALOR · 11:40');
   assert.equal(widget.expanded.src3, '');
@@ -111,6 +111,6 @@ test('buildWidget: resposta completa, dentro de 512 bytes por campo, e vazia sem
   }
   assert.ok(Buffer.byteLength(JSON.stringify(widget)) < 256 * 1024);
   const empty = buildWidget({ articles: [] }, now);
-  assert.equal(empty.card.top1, 'Sem notícias agora');
+  assert.equal(empty.card.top1, 'No news right now');
   assert.equal(empty.card.src1, '');
 });

@@ -1,35 +1,37 @@
-1.2.0 — Widget no painel dos óculos e menu de toque longo
+1.3.0 — Custom feeds and configurable endpoint
 
-• Novo Widget para o Dashboard do G2: as manchetes mais recentes, uma por veículo, com o
-  horário de Brasília. O cartão mostra duas; a versão expandida, três. Atualiza a cada 15 min.
-• Menu contextual do sistema (toque e depois toque longo): atualizar, últimas notícias,
-  salvos, filtrar por fonte e, na leitura, salvar ou remover a matéria.
+• Add custom RSS/FreshRSS feeds in Settings (Name | URL or JSON list).
+• Add a configurable snapshot base so the app can use your own latest.json and widget.json host.
+• Default interface language is now English; Portuguese remains available in Settings and the glasses menu.
+• Widget manifest now points at the fork's GitHub Pages endpoint.
 
-1.1.0 — HUD redesenhado
+1.2.0 — Dashboard widget and long-press menu
 
-• Abertura animada: três pontos acendem e um farol emite ondas para além deles.
-• A manchete é a protagonista: card em destaque com borda, e o veículo em peso normal,
-  mais discreto, numa linha com o selo em contorno.
-• O foco fica sempre no mesmo lugar: as notícias passam pelo card, com "A seguir" logo abaixo.
-• Indicador circular de carregamento animado ao atualizar e ao abrir matérias.
-• Leitor com anel de progresso, tempo restante e teclas em relevo como dica de gestos.
-• Menu, fontes e salvos com moldura própria; a ajuda traz os gestos atuais.
+• New Dashboard widget for G2: latest headlines, one per source, with card and expanded views. Refreshes every 15 minutes.
+• System context menu (tap then long press): refresh, latest news, saved, filter by source, and save/remove the open article.
 
-1.0.4 — HUD com veículo em destaque
+1.1.0 — Redesigned HUD
 
-• Nos óculos, cada notícia mostra o logo e o nome do veículo em negrito acima da manchete.
-• O horário local da notícia aparece à direita de cada item.
-• Ao fechar a leitura, o cursor volta à matéria que estava aberta.
-• Arraste a lista para percorrer todas as notícias, até as mais antigas, de três em três.
-• O menu fica acima da 1ª notícia e também no fim da lista.
+• Animated opening: three dots light up and a beacon sends out waves.
+• The headline is the star: a bordered focus card, outlet in regular weight on a line with an outline badge.
+• Focus always stays in the same place: stories pass through the card, with "Up next" below.
+• Animated circular loading indicator on refresh and when opening articles.
+• Reader with progress ring, time left, and keycaps as gesture hints.
+• Menu, sources, and saved views with their own frame; help shows the current gestures.
 
-1.0.3 — lista mais clara e lote mais antigo
+1.0.4 — HUD with emphasized source
 
-• No celular, o nome do veículo aparece em negrito numa linha acima da manchete.
-• O horário de cada notícia fica à direita, no fuso do aparelho e com a UTC indicada.
-• Ao fechar a leitura, a lista volta na linha da matéria que estava aberta.
-• No fim da lista há um menu para atualizar, filtrar, salvar ou abrir os ajustes.
-• Arraste a lista para cima, no fim, para carregar o lote imediatamente mais antigo —
-  e repita para os lotes seguintes.
-• Nos óculos, a matéria aberta volta ao topo da lista e o item "▼ Notícias mais antigas"
-  carrega o próximo lote; a matéria mostra a fonte em destaque e o horário com UTC.
+• On the glasses, each story shows the outlet logo and name above the headline.
+• Each item shows the story's local time on the right.
+• Closing the reader returns the cursor to the open story.
+• Swipe through all stories, down to the oldest, three at a time.
+• Menu sits above the first story and at the end of the list.
+
+1.0.3 — Clearer list and older batch
+
+• On the phone, the outlet name appears above the headline.
+• Each story's time appears on the right, in the device time zone with UTC shown.
+• Closing the reader returns the list to the open story's row.
+• A menu at the end of the list refreshes, filters, saves, or opens settings.
+• Pull the list up at the end to load the next older batch, and repeat for later batches.
+• On the glasses, the open story returns to the top of the list and "▼ Older news" loads the next batch; the story shows the source and time with UTC.

@@ -125,7 +125,7 @@ export async function loadLatestCache(): Promise<LatestPayload | null> {
 /* ------------------------------------------------------------- settings ---- */
 
 export const DEFAULT_SETTINGS: Settings = {
-  language: 'auto',
+  language: 'en',
   theme: 'system',
   refreshMinutes: 15,
   fontScale: 1,

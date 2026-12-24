@@ -541,14 +541,14 @@ export default function App() {
   /* idioma -------------------------------------------------------------- */
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
-    document.title = lang === 'pt' ? 'Além dos Pontos · Notícias do Brasil' : 'Além dos Pontos · Brazil news'
+    document.title = 'Farol Custom · RSS for Even G2'
     const meta = document.querySelector('meta[name="description"]')
     if (meta) {
       meta.setAttribute(
         'content',
         lang === 'pt'
-          ? 'Além dos Pontos — as notícias do Brasil no celular e nos óculos Even Realities G2.'
-          : 'Além dos Pontos — Brazil’s news on your phone and Even Realities G2 glasses.',
+          ? 'Farol Custom — as notícias do Brasil no celular e nos óculos Even Realities G2.'
+          : 'Farol Custom — Brazil’s news on your phone and Even Realities G2 glasses.',
       )
     }
     void glassesRef.current?.setLanguage()
